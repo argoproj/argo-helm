@@ -21,11 +21,14 @@ We'd love to have you contribute! Please refer to our [contribution guidelines](
 
 Some users would prefer to install the CRDs _outside_ of the chart. You can disable the CRD installation of the main four charts (argo-cd, argo-workflows, argo-events, argo-rollouts) by using `--set crds.install=false` when installing the chart.
 
-Helm cannot upgrade custom resource definitions in the `<chart>/crds` folder [by design](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/#some-caveats-and-explanations). Our CRDs have been moved to `<chart>/templates` to address this design decision.
+Helm cannot upgrade custom resource definitions in the `<chart>/crds` folder [by design](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/#some-caveats-and-explanations). Our CRDs have been moved out of that folder to address this design decision.
 
-If you are using versions of a chart that have the CRDs in the root of the chart or have elected to manage the Argo Workflows CRDs outside of the chart, please use `kubectl` to upgrade CRDs manually from [templates/crds](templates/crds/) folder or via the manifests from the upstream project repo:
+If you are using versions of a chart that have the CRDs in the root of the chart or have elected to manage the Argo CRDs outside of the chart, please use `kubectl` to upgrade CRDs manually from the chart manifests or via the manifests from the upstream project repo:
 
-Example:
+- [argo-cd](https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd/templates/crds), [argo-events](https://github.com/argoproj/argo-helm/tree/main/charts/argo-events/templates/crds), and [argo-rollouts](https://github.com/argoproj/argo-helm/tree/main/charts/argo-rollouts/templates/crds) keep their CRDs in `templates/crds`.
+- [argo-workflows](https://github.com/argoproj/argo-helm/tree/main/charts/argo-workflows/files/crds/minimal) keeps its minimal CRDs in `files/crds/minimal`. Full CRDs are not stored in the chart.
+
+Example for Argo CD:
 
 ```bash
 kubectl apply -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=<appVersion>"
