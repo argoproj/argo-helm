@@ -514,14 +514,18 @@ spec:
         {{- . | nindent 6 }}
       {{- end }}
       - name: argocd-home
-        {{- if .Values.controller.emptyDir.sizeLimit }}
+        {{- if .Values.controller.existingVolumes.home }}
+        {{- toYaml .Values.controller.existingVolumes.home | nindent 8 }}
+        {{- else if .Values.controller.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.controller.emptyDir.sizeLimit }}
         {{- else }}
         emptyDir: {}
         {{- end }}
       - name: argocd-application-controller-tmp
-        {{- if .Values.controller.emptyDir.sizeLimit }}
+        {{- if .Values.controller.existingVolumes.tmp }}
+        {{- toYaml .Values.controller.existingVolumes.tmp | nindent 8 }}
+        {{- else if .Values.controller.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.controller.emptyDir.sizeLimit }}
         {{- else }}
