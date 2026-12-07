@@ -138,9 +138,14 @@ data:
       {{- with .Values.controller.metricsConfig.temporality }}
       temporality: {{ . }}
       {{- end }}
-    {{- else if kindIs "bool" .Values.controller.metricsConfig.enabled }}
+    {{- else if or (kindIs "bool" .Values.controller.metricsConfig.enabled) .Values.controller.metricsConfig.temporality }}
     metricsConfig:
+      {{- if kindIs "bool" .Values.controller.metricsConfig.enabled }}
       enabled: false
+      {{- end }}
+      {{- with .Values.controller.metricsConfig.temporality }}
+      temporality: {{ . }}
+      {{- end }}
     {{- end }}
     {{- if .Values.controller.telemetryConfig.enabled }}
     telemetryConfig:
