@@ -1,9 +1,9 @@
 apiVersion: v2
-appVersion: v4.1.6
+appVersion: v4.1.7
 name: argo-workflows
 description: A Helm chart for Argo Workflows
 type: application
-version: 2.0.15
+version: 2.0.20
 icon: https://argo-workflows.readthedocs.io/en/stable/assets/logo.png
 home: https://github.com/argoproj/argo-helm
 sources:
@@ -17,4 +17,4 @@ annotations:
     url: https://argoproj.github.io/argo-helm/pgp_keys.asc
   artifacthub.io/changes: |
     - kind: fixed
-      description: respect controller.metricsConfig.enabled set to false
+      description: Correct the instanceID.useReleaseName key name in a values.yaml comment

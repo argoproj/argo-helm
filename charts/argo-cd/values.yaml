@@ -96,8 +96,10 @@ global:
   addPrometheusAnnotations: false
 
   # -- Toggle and define pod-level security context.
-  # @default -- `{}` (See [values.yaml])
-  securityContext: {}
+  # @default -- See [values.yaml]
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
   #  runAsUser: 999
   #  runAsGroup: 999
   #  fsGroup: 999
@@ -121,6 +123,8 @@ global:
     create: true
     # -- Default deny all ingress traffic
     defaultDenyIngress: false
+    # -- Namespace selector for metrics
+    metricsNamespaceSelector: {}
 
   # -- Default priority class for all components
   priorityClassName: ""
@@ -318,7 +322,9 @@ configs:
       jqPathExpressions:
         - '.metadata.annotations."notified.notifications.argoproj.io"'
         - '.metadata.annotations."argocd.argoproj.io/refresh"'
+        - '.metadata.annotations."argocd.argoproj.io/refresh-timestamp"'
         - '.metadata.annotations."argocd.argoproj.io/hydrate"'
+        - '.metadata.annotations."argocd.argoproj.io/hydrate-timestamp"'
         - '.operation'
     # -- Ignore Argo Rollouts generated fields
     # @default -- See [values.yaml]
@@ -511,6 +517,9 @@ configs:
     # -- Known hosts to be added to the known host list by default.
     # @default -- See [values.yaml]
     knownHosts: |
+      [altssh.bitbucket.org]:443 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPIQmuzMBuKdWeF4+a2sjSSpBK0iqitSQ+5BM9KhpexuGt20JpTVM7u5BDZngncgrqDMbWdxMWWOGtZ9UgbqgZE=
+      [altssh.bitbucket.org]:443 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIazEu89wgQZ4bqs3d63QSMzYVa0MuJ2e2gKTKqu+UUO
+      [altssh.bitbucket.org]:443 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDQeJzhupRu0u0cdegZIa8e86EG2qOCsIsD1Xw0xSeiPDlCr7kq97NLmMbpKTX6Esc30NuoqEEHCuc7yWtwp8dI76EEEB1VqY9QJq6vk+aySyboD5QF61I/1WeTwu+deCbgKMGbUijeXhtfbxSxm6JwGrXrhBdofTsbKRUsrN1WoNgUa8uqN1Vx6WAJw1JHPhglEGGHea6QICwJOAr/6mrui/oB7pkaWKHj3z7d1IC4KWLtY47elvjbaTlkN04Kc/5LFEirorGYVbt15kAUlqGM65pk6ZBxtaO3+30LVlORZkxOh+LKL/BvbZ/iRNhItLqNyieoQj/uh/7Iv4uyH/cV/0b4WDSd3DptigWq84lJubb9t/DnZlrJazxyDCulTmKdOR7vs9gMTo+uoIrPSb8ScTtvw65+odKAlBj59dhnVp9zd7QUojOpXlL62Aw56U4oO+FALuevvMjiWeavKhJqlR7i5n9srYcrNV7ttmDw7kf/97P5zauIhxcjX+xHv4M=
       [ssh.github.com]:443 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
       [ssh.github.com]:443 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
       [ssh.github.com]:443 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
@@ -738,9 +747,10 @@ configs:
   #    background: linear-gradient(to bottom, #999, #777, #333, #222, #111);
   #  }
 
-# -- Array of extra K8s manifests to deploy
+# -- (list) Extra K8s manifests to deploy, as a list or a map. A map can be split over several values files, because Helm merges maps but replaces lists.
+# @default -- `[]`
 ## Note: Supports use of custom Helm templates
-extraObjects: []
+extraObjects:
   # - apiVersion: secrets-store.csi.x-k8s.io/v1
   #   kind: SecretProviderClass
   #   metadata:
@@ -951,6 +961,13 @@ controller:
   containerPorts:
     # -- Metrics container port
     metrics: 8082
+
+  ## Application controller headless service configuration
+  service:
+    # -- Application controller service annotations
+    annotations: {}
+    # -- Application controller service labels
+    labels: {}
 
   # -- Host Network for application controller pods
   hostNetwork: false
@@ -1194,6 +1211,16 @@ dex:
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
 
+  # -- The number of Dex server pods to run
+  ## Values above 1 need a persistent storage backend in `configs.cm."dex.config"`, the in-memory default does not share state.
+  replicas: 1
+
+  storage:
+    # -- Dex storage type. Renders the RBAC for `kubernetes` storage and validates `dex.replicas`.
+    ## Only set it when `configs.cm.create` is false, so the chart cannot read `configs.cm."dex.config"`.
+    # @default -- `""` (read from `storage.type` in `configs.cm."dex.config"`, `memory` when unset)
+    type: ""
+
   metrics:
     # -- Deploy metrics service
     enabled: false
@@ -1242,7 +1269,7 @@ dex:
     # -- Number of pods that are available after eviction as number or percentage (eg.: 50%)
     # @default -- `""` (defaults to 0 if not specified)
     minAvailable: ""
-    # -- Number of pods that are unavailble after eviction as number or percentage (eg.: 50%).
+    # -- Number of pods that are unavailable after eviction as number or percentage (eg.: 50%).
     ## Has higher precedence over `dex.pdb.minAvailable`
     maxUnavailable: ""
     # -- Policy for evicting unhealthy (not ready) pods, either `IfHealthyBudget` or `AlwaysAllow`
@@ -1571,6 +1598,23 @@ redis:
   # and for external Redis use `externalRedis.existingSecret`.
   existingSecret: ""
 
+  ## TLS for the single node Redis deployment
+  ## Ref: https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/
+  tls:
+    # -- Serve Redis over TLS only, and connect the Argo CD server, repo server and application controller to it over TLS.
+    # Only applies to the single node Redis deployment.
+    enabled: false
+    # -- Name of the Secret holding the Redis server certificate and key, such as one cert-manager creates.
+    # The certificate must name the Redis Service, which the Argo CD components connect to.
+    secretName: ""
+    # -- Key of the server certificate in that Secret
+    certFile: tls.crt
+    # -- Key of the server private key in that Secret
+    keyFile: tls.key
+    # -- Key of the CA certificate in that Secret, which the Argo CD components verify Redis with.
+    # Leave empty to verify Redis against the system CAs.
+    caCertFile: ca.crt
+
   ## Redis Pod Disruption Budget
   ## Ref: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
   pdb:
@@ -1583,7 +1627,7 @@ redis:
     # -- Number of pods that are available after eviction as number or percentage (eg.: 50%)
     # @default -- `""` (defaults to 0 if not specified)
     minAvailable: ""
-    # -- Number of pods that are unavailble after eviction as number or percentage (eg.: 50%).
+    # -- Number of pods that are unavailable after eviction as number or percentage (eg.: 50%).
     ## Has higher precedence over `redis.pdb.minAvailable`
     maxUnavailable: ""
     # -- Policy for evicting unhealthy (not ready) pods, either `IfHealthyBudget` or `AlwaysAllow`
@@ -1647,7 +1691,7 @@ redis:
       # -- Repository to use for the redis-exporter
       repository: ghcr.io/oliver006/redis_exporter
       # -- Tag to use for the redis-exporter
-      tag: v1.96.0
+      tag: v1.99.0
       # -- Image pull policy for the redis-exporter
       # @default -- `""` (defaults to global.image.imagePullPolicy)
       imagePullPolicy: ""
@@ -1850,7 +1894,7 @@ redis:
   terminationGracePeriodSeconds: 30
 
   # -- Automount API credentials for the Service Account into the pod.
-  automountServiceAccountToken: true
+  automountServiceAccountToken: false
 
   serviceAccount:
     # -- Create a service account for the redis pod
@@ -1940,7 +1984,7 @@ redis-ha:
     # -- Repository to use for the redis-exporter
     image: ghcr.io/oliver006/redis_exporter
     # -- Tag to use for the redis-exporter
-    tag: v1.96.0
+    tag: v1.99.0
   persistentVolume:
     # -- Configures persistence on Redis nodes
     enabled: false
@@ -2106,7 +2150,10 @@ redisSecretInit:
       type: RuntimeDefault
 
   # -- Redis secret-init Job pod-level security context
-  securityContext: {}
+  # @default -- See [values.yaml]
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
 
   serviceAccount:
     # -- Create a service account for the redis pod
@@ -3012,8 +3059,8 @@ server:
   # Gateway API ListenerSet configuration
   # NOTE: Gateway API support is in EXPERIMENTAL status
   # ListenerSet allows attaching additional listeners to an existing Gateway
-  # Requires Gateway API v1alpha2 and a controller that supports ListenerSet
-  # Refer to https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1alpha2.ListenerSet
+  # Requires Gateway API v1.5+ and a controller that supports ListenerSet
+  # Refer to https://gateway-api.sigs.k8s.io/reference/api-spec/1.5/spec/#listenerset
   listenerset:
     # -- Enable ListenerSet resource for Argo CD server (Gateway API)
     enabled: false
@@ -3029,7 +3076,7 @@ server:
       # namespace: example-gateway-namespace
     # -- Hostname for the synthesized listener. Defaults to global.domain when empty.
     hostname: ""
-    # -- Name of the synthesized listener. Also used as sectionName in auto-derived httproute parentRefs.
+    # -- Name of the synthesized listener. Also used as sectionName in auto-derived httproute parentRefs. When `listeners` is set, sectionName is only kept if one of the listeners has this name.
     listenerName: https
     # -- Port for the synthesized listener
     port: 443
@@ -3527,7 +3574,8 @@ repoServer:
     rules: []
 
   # -- Automount API credentials for the Service Account into the pod.
-  automountServiceAccountToken: true
+  # Always mounted when `repoServer.rbac` is not empty or `repoServer.clusterRoleRules.enabled` is true.
+  automountServiceAccountToken: false
 
   ## Repo server service account
   ## If create is set to true, make sure to uncomment the name and update the rbac section below
@@ -3541,7 +3589,7 @@ repoServer:
     # -- Labels applied to created service account
     labels: {}
     # -- Automount API credentials for the Service Account
-    automountServiceAccountToken: true
+    automountServiceAccountToken: false
 
   # -- Repo server rbac rules
   rbac: []
@@ -4027,8 +4075,8 @@ applicationSet:
   ## Ref: https://argocd-applicationset.readthedocs.io/en/master/Generators-Git/#webhook-configuration
   # NOTE: Gateway API support is in EXPERIMENTAL status
   # ListenerSet allows attaching additional listeners to an existing Gateway
-  # Requires Gateway API v1alpha2 and a controller that supports ListenerSet
-  # Refer to https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1alpha2.ListenerSet
+  # Requires Gateway API v1.5+ and a controller that supports ListenerSet
+  # Refer to https://gateway-api.sigs.k8s.io/reference/api-spec/1.5/spec/#listenerset
   listenerset:
     # -- Enable ListenerSet resource for Argo CD ApplicationSet webhook (Gateway API)
     enabled: false
@@ -4044,7 +4092,7 @@ applicationSet:
       # namespace: example-gateway-namespace
     # -- Hostname for the synthesized listener. Defaults to global.domain when empty.
     hostname: ""
-    # -- Name of the synthesized listener. Also used as sectionName in auto-derived httproute parentRefs.
+    # -- Name of the synthesized listener. Also used as sectionName in auto-derived httproute parentRefs. When `listeners` is set, sectionName is only kept if one of the listeners has this name.
     listenerName: https
     # -- Port for the synthesized listener
     port: 443
@@ -4433,9 +4481,13 @@ notifications:
     # -- Whether helm chart creates notifications controller config map
     create: true
 
-  ## Enable this and set the rules: to whatever custom rules you want for the Cluster Role resource.
-  ## Defaults to off
+  ## Create a ClusterRole and ClusterRoleBinding for the notifications controller.
+  ## It is created automatically when `configs.params.application\.namespaces` or
+  ## `configs.params.notificationscontroller\.selfservice\.enabled` is enabled, or when custom rules are set.
+  ## Defaults to off otherwise, so the controller only gets namespace-scoped permissions.
   clusterRoleRules:
+    # -- Create the notifications controller's ClusterRole and ClusterRoleBinding when no automatic condition applies
+    enabled: false
     # -- List of custom rules for the notifications controller's ClusterRole resource
     rules: []
 
