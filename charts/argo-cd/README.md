@@ -2000,10 +2000,10 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| redisSecretInit.activeDeadlineSeconds | string | `nil` | Maximum lifetime of the secret initialization Job in seconds |
+| redisSecretInit.activeDeadlineSeconds | int | `nil` | Maximum lifetime of the secret initialization Job in seconds |
 | redisSecretInit.affinity | object | `{}` | Assign custom [affinity] rules to the Redis secret-init Job |
-| redisSecretInit.automountServiceAccountToken | string | `nil` | Override the ServiceAccount token mount policy on the secret initialization Pod |
-| redisSecretInit.backoffLimit | string | `nil` | Maximum retries for the secret initialization Job |
+| redisSecretInit.automountServiceAccountToken | bool | `nil` | Override the ServiceAccount token mount policy on the secret initialization Pod |
+| redisSecretInit.backoffLimit | int | `nil` | Maximum retries for the secret initialization Job |
 | redisSecretInit.containerSecurityContext | object | See [values.yaml] | Application controller container-level security context |
 | redisSecretInit.dnsConfig | object | `{}` | [DNS configuration] |
 | redisSecretInit.dnsPolicy | string | `"ClusterFirst"` | Alternative DNS policy for Redis secret-init Job |
