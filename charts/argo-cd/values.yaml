@@ -2098,6 +2098,12 @@ externalRedis:
   secretAnnotations: {}
 
 redisSecretInit:
+  # -- (int) Maximum lifetime of the secret initialization Job in seconds
+  activeDeadlineSeconds: null
+  # -- (int) Maximum retries for the secret initialization Job
+  backoffLimit: null
+  # -- (bool) Override the ServiceAccount token mount policy on the secret initialization Pod
+  automountServiceAccountToken: null
   # -- Enable Redis secret initialization. If disabled, secret must be provisioned by alternative methods
   enabled: true
   # -- Redis secret-init name
