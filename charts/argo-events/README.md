@@ -62,6 +62,14 @@ extraObjects:
         native: {}
 ```
 
+The images of both buses come from Docker Hub by default. To pull them through a mirror, set `configs.jetstream.imageRegistry` or `configs.nats.imageRegistry` instead of copying the whole `versions` list:
+
+```yaml
+configs:
+  jetstream:
+    imageRegistry: 123456789012.dkr.ecr.eu-west-1.amazonaws.com/docker-hub
+```
+
 See the [EventBus documentation](https://argoproj.github.io/argo-events/eventbus/eventbus/) for the full spec.
 
 ## Upgrading
@@ -92,6 +100,7 @@ done
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| configs.jetstream.imageRegistry | string | `""` (use the images as listed in `versions`) | Registry to pull the JetStream event bus images from, e.g. a mirror of Docker Hub. May include a path. |
 | configs.jetstream.settings.maxFileStore | int | `-1` | Maximum size of the file storage (e.g. 20G) |
 | configs.jetstream.settings.maxMemoryStore | int | `-1` | Maximum size of the memory storage (e.g. 1G) |
 | configs.jetstream.streamConfig.discard | int | `0` | 0: DiscardOld, 1: DiscardNew |
@@ -151,6 +160,7 @@ done
 | configs.jetstream.versions[9].natsImage | string | `"nats:2.10.29"` |  |
 | configs.jetstream.versions[9].startCommand | string | `"/nats-server"` |  |
 | configs.jetstream.versions[9].version | string | `"2.10.29"` |  |
+| configs.nats.imageRegistry | string | `""` (use the images as listed in `versions`) | Registry to pull the NATS event bus images from, e.g. a mirror of Docker Hub. May include a path. |
 | configs.nats.versions | list | See [values.yaml] | Supported versions of NATS event bus |
 | crds.annotations | object | `{}` | Annotations to be added to all CRDs |
 | crds.install | bool | `true` | Install and upgrade CRDs |

@@ -147,3 +147,22 @@ Allows overriding it for multi-namespace deployments in combined charts.
 {{- define "argo-events.namespace" -}}
 {{- default .Release.Namespace .Values.namespaceOverride | trunc 63 | trimSuffix "-" -}}
 {{- end }}
+
+{{/*
+Return an event bus image, pulled from the given registry when one is set.
+Short Docker Hub names are expanded first, as mirrors need the full path:
+  nats:2.10.29                   -> <registry>/library/nats:2.10.29
+  docker.io/natsio/foo:0.14.0    -> <registry>/natsio/foo:0.14.0
+*/}}
+{{- define "argo-events.eventBusImage" -}}
+{{- if .registry -}}
+  {{- $host := regexFind "^([^/]*[.:][^/]*|localhost)/" .image -}}
+  {{- $path := trimPrefix $host .image -}}
+  {{- if and (has $host (list "" "docker.io/" "index.docker.io/")) (not (contains "/" $path)) -}}
+    {{- $path = printf "library/%s" $path -}}
+  {{- end -}}
+  {{- printf "%s/%s" (trimSuffix "/" .registry) $path -}}
+{{- else -}}
+  {{- .image -}}
+{{- end -}}
+{{- end }}

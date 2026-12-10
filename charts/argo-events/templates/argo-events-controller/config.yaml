@@ -13,8 +13,8 @@ data:
         versions:
         {{- range .Values.configs.nats.versions }}
         - version: {{ .version }}
-          natsStreamingImage: {{ .natsStreamingImage }}
-          metricsExporterImage: {{ .metricsExporterImage }}
+          natsStreamingImage: {{ include "argo-events.eventBusImage" (dict "image" .natsStreamingImage "registry" $.Values.configs.nats.imageRegistry) }}
+          metricsExporterImage: {{ include "argo-events.eventBusImage" (dict "image" .metricsExporterImage "registry" $.Values.configs.nats.imageRegistry) }}
         {{- end }}
       {{- end }}
       {{- if .Values.configs.jetstream.versions }}
@@ -37,9 +37,9 @@ data:
         versions:
         {{- range .Values.configs.jetstream.versions }}
         - version: {{ .version }}
-          natsImage: {{ .natsImage }}
-          metricsExporterImage: {{ .metricsExporterImage }}
-          configReloaderImage: {{ .configReloaderImage }}
+          natsImage: {{ include "argo-events.eventBusImage" (dict "image" .natsImage "registry" $.Values.configs.jetstream.imageRegistry) }}
+          metricsExporterImage: {{ include "argo-events.eventBusImage" (dict "image" .metricsExporterImage "registry" $.Values.configs.jetstream.imageRegistry) }}
+          configReloaderImage: {{ include "argo-events.eventBusImage" (dict "image" .configReloaderImage "registry" $.Values.configs.jetstream.imageRegistry) }}
           startCommand: {{ .startCommand }}
         {{- end }}
       {{- end }}
