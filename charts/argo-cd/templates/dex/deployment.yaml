@@ -242,14 +242,18 @@ spec:
       {{- end }}
       volumes:
       - name: static-files
-        {{- if .Values.dex.emptyDir.sizeLimit }}
+        {{- if .Values.dex.existingVolumes.staticFiles }}
+        {{- toYaml .Values.dex.existingVolumes.staticFiles | nindent 8 }}
+        {{- else if .Values.dex.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.dex.emptyDir.sizeLimit }}
         {{- else }}
         emptyDir: {}
         {{- end }}
       - name: dexconfig
-        {{- if .Values.dex.emptyDir.sizeLimit }}
+        {{- if .Values.dex.existingVolumes.dexConfig }}
+        {{- toYaml .Values.dex.existingVolumes.dexConfig | nindent 8 }}
+        {{- else if .Values.dex.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.dex.emptyDir.sizeLimit }}
         {{- else }}
