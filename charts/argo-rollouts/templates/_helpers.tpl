@@ -401,6 +401,8 @@ Return the rules for controller's Role and ClusterRole
   - watch
   - get
   - update
+  - create
+  - delete
 {{- end }}
 {{- if .Values.providerRBAC.providers.contour }}
   # Access needed when using the Contour provider
