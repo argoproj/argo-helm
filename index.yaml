@@ -32241,6 +32241,33 @@ entries:
   argo-events:
   - annotations:
       artifacthub.io/changes: |
+        - kind: changed
+          description: Bump argo-events to v1.9.13
+      artifacthub.io/signKey: |
+        fingerprint: 2B8F22F57260EFA67BE1C5824B11F800CD9D2252
+        url: https://argoproj.github.io/argo-helm/pgp_keys.asc
+    apiVersion: v2
+    appVersion: v1.9.13
+    created: "2026-12-12T05:01:01.893882518Z"
+    description: A Helm chart for Argo Events, the event-driven workflow automation
+      framework
+    digest: 0f2643f6d3633545634367a186f4953f0200a6c6892a6c08a93533c1793aaca3
+    home: https://github.com/argoproj/argo-helm
+    icon: https://avatars.githubusercontent.com/u/30269780?s=200&v=4
+    keywords:
+    - argoproj
+    - argo-events
+    maintainers:
+    - name: argoproj
+      url: https://argoproj.github.io/
+    name: argo-events
+    sources:
+    - https://github.com/argoproj/argo-events
+    urls:
+    - https://github.com/argoproj/argo-helm/releases/download/argo-events-2.4.29/argo-events-2.4.29.tgz
+    version: 2.4.29
+  - annotations:
+      artifacthub.io/changes: |
         - kind: fixed
           description: Render maxUnavailable 0 correctly in the controller and webhook PodDisruptionBudget templates
       artifacthub.io/signKey: |
@@ -34464,6 +34491,32 @@ entries:
     - argo-lite-0.1.0.tgz
     version: 0.1.0
   argo-rollouts:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Bump argo-rollouts to v1.11.0
+      artifacthub.io/signKey: |
+        fingerprint: 2B8F22F57260EFA67BE1C5824B11F800CD9D2252
+        url: https://argoproj.github.io/argo-helm/pgp_keys.asc
+    apiVersion: v2
+    appVersion: v1.11.0
+    created: "2026-12-12T05:01:02.122961937Z"
+    description: A Helm chart for Argo Rollouts
+    digest: 57ffb7ceb21c2f9a7c4c32269c084f44b7b7da805f5d0a27411cb3977fa5b84b
+    home: https://github.com/argoproj/argo-helm
+    icon: https://argoproj.github.io/argo-rollouts/assets/logo.png
+    keywords:
+    - argoproj
+    - argo-rollouts
+    maintainers:
+    - name: argoproj
+      url: https://argoproj.github.io/
+    name: argo-rollouts
+    sources:
+    - https://github.com/argoproj/argo-rollouts
+    urls:
+    - https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.44.0/argo-rollouts-2.44.0.tgz
+    version: 2.44.0
   - annotations:
       artifacthub.io/changes: |
         - kind: fixed
@@ -45702,6 +45755,33 @@ entries:
   argocd-image-updater:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: Correct the config key named in the extraArgs description
+      artifacthub.io/signKey: |
+        fingerprint: 2B8F22F57260EFA67BE1C5824B11F800CD9D2252
+        url: https://argoproj.github.io/argo-helm/pgp_keys.asc
+    apiVersion: v2
+    appVersion: v1.5.0
+    created: "2026-12-12T05:01:02.384173358Z"
+    description: A Helm chart for Argo CD Image Updater, a tool to automatically update
+      the container images of Kubernetes workloads which are managed by Argo CD
+    digest: 02d44492b6f45b5b5b57679c5c09e6dcc34d3e98fcda30c9bc72ab6e361bf667
+    home: https://github.com/argoproj-labs/argocd-image-updater
+    icon: https://argocd-image-updater.readthedocs.io/en/stable/assets/logo.png
+    keywords:
+    - argoproj
+    - argocd
+    - gitops
+    maintainers:
+    - name: argoproj
+      url: https://argoproj.github.io/
+    name: argocd-image-updater
+    type: application
+    urls:
+    - https://github.com/argoproj/argo-helm/releases/download/argocd-image-updater-1.5.2/argocd-image-updater-1.5.2.tgz
+    version: 1.5.2
+  - annotations:
+      artifacthub.io/changes: |
         - kind: changed
           description: Document watch.namespaces in values.yaml
       artifacthub.io/signKey: |
@@ -48185,4 +48265,4 @@ entries:
     urls:
     - argocd-notifications-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-10T10:22:56.420198758Z"
+generated: "2026-12-12T05:01:02.387612449Z"
