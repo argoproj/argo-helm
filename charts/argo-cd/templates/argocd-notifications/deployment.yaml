@@ -43,6 +43,9 @@ spec:
       {{- with .Values.notifications.runtimeClassName | default .Values.global.runtimeClassName }}
       runtimeClassName: {{ . }}
       {{- end }}
+      {{- with include "argo-cd.hostUsers" (list .Values.notifications.hostUsers .Values.global.hostUsers) }}
+      hostUsers: {{ . }}
+      {{- end }}
       {{- with .Values.notifications.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
