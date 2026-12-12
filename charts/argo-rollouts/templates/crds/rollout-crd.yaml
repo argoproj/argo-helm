@@ -4245,6 +4245,23 @@ spec:
                 currentStepIndex:
                   format: int32
                   type: integer
+                duration:
+                  properties:
+                    completionStatus:
+                      type: string
+                    finishedAt:
+                      format: date-time
+                      type: string
+                    manualPauseStartedAt:
+                      format: date-time
+                      type: string
+                    rolloutStartedAt:
+                      format: date-time
+                      type: string
+                    totalManualPauseDurationSeconds:
+                      format: int64
+                      type: integer
+                  type: object
                 message:
                   type: string
                 observedGeneration:
