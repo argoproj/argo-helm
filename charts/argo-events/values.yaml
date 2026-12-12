@@ -66,8 +66,9 @@ configs:
   nats:
     # -- Registry to pull the NATS event bus images from, e.g. a mirror of Docker Hub. May include a path.
     # @default -- `""` (use the images as listed in `versions`)
-    ## Replaces the registry host of every image in `versions`. Official Docker Hub images get
+    ## Replaces the registry host of the Docker Hub images in `versions`. Official images get
     ## their `library/` path, e.g. `nats:2.10.29` becomes `<imageRegistry>/library/nats:2.10.29`.
+    ## Images from other registries are used unchanged.
     imageRegistry: ""
     # -- Supported versions of NATS event bus
     # @default -- See [values.yaml]
@@ -105,8 +106,9 @@ configs:
       discard: 0
     # -- Registry to pull the JetStream event bus images from, e.g. a mirror of Docker Hub. May include a path.
     # @default -- `""` (use the images as listed in `versions`)
-    ## Replaces the registry host of every image in `versions`. Official Docker Hub images get
+    ## Replaces the registry host of the Docker Hub images in `versions`. Official images get
     ## their `library/` path, e.g. `nats:2.10.29` becomes `<imageRegistry>/library/nats:2.10.29`.
+    ## Images from other registries are used unchanged.
     imageRegistry: ""
     # Supported versions of JetStream eventbus
     versions:

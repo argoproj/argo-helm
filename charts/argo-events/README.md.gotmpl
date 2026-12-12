@@ -62,7 +62,7 @@ extraObjects:
         native: {}
 ```
 
-The images of both buses come from Docker Hub by default. To pull them through a mirror, set `configs.jetstream.imageRegistry` or `configs.nats.imageRegistry` instead of copying the whole `versions` list:
+The images of both buses come from Docker Hub by default. To pull them through a mirror, set `configs.jetstream.imageRegistry` or `configs.nats.imageRegistry` instead of copying the whole `versions` list. Only Docker Hub images are rewritten; images from other registries are used as they are:
 
 ```yaml
 configs:

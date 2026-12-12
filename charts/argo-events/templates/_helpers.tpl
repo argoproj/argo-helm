@@ -149,19 +149,25 @@ Allows overriding it for multi-namespace deployments in combined charts.
 {{- end }}
 
 {{/*
-Return an event bus image, pulled from the given registry when one is set.
-Short Docker Hub names are expanded first, as mirrors need the full path:
+Return an event bus image. When a registry is set, Docker Hub images are
+pulled from it instead. Short names are expanded first, as mirrors need the
+full path. Images from any other registry are returned unchanged:
   nats:2.10.29                   -> <registry>/library/nats:2.10.29
   docker.io/natsio/foo:0.14.0    -> <registry>/natsio/foo:0.14.0
+  public.ecr.aws/nats/nats:2     -> public.ecr.aws/nats/nats:2
 */}}
 {{- define "argo-events.eventBusImage" -}}
 {{- if .registry -}}
   {{- $host := regexFind "^([^/]*[.:][^/]*|localhost)/" .image -}}
-  {{- $path := trimPrefix $host .image -}}
-  {{- if and (has $host (list "" "docker.io/" "index.docker.io/")) (not (contains "/" $path)) -}}
-    {{- $path = printf "library/%s" $path -}}
+  {{- if has $host (list "" "docker.io/" "index.docker.io/" "registry-1.docker.io/") -}}
+    {{- $path := trimPrefix $host .image -}}
+    {{- if not (contains "/" $path) -}}
+      {{- $path = printf "library/%s" $path -}}
+    {{- end -}}
+    {{- printf "%s/%s" (trimSuffix "/" .registry) $path -}}
+  {{- else -}}
+    {{- .image -}}
   {{- end -}}
-  {{- printf "%s/%s" (trimSuffix "/" .registry) $path -}}
 {{- else -}}
   {{- .image -}}
 {{- end -}}
