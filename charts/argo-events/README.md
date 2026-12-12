@@ -66,6 +66,12 @@ See the [EventBus documentation](https://argoproj.github.io/argo-events/eventbus
 
 ## Upgrading
 
+### NEXT
+
+The JetStream `latest` version now runs NATS 2.14.4, matching Argo Events v1.9.13. Every EventBus with `version: latest` upgrades from NATS 2.10.29 to 2.14.4. To stay on 2.10, set `version: 2.10.29` on the EventBus before upgrading.
+
+If you upgrade from a chart that ran Argo Events v1.9.11 or earlier, note that v1.9.12 and later encrypt the JetStream store with the key in the `eventbus-<name>-js-server` Secret. Earlier releases used the literal string `$JS_KEY`. On NATS 2.10 and later, each JetStream EventBus restarts after the upgrade and re-encrypts its store with the new key. Don't roll Argo Events back below v1.9.12 after that, because the older controller configures the literal key again. EventBuses on NATS 2.8 or 2.9 keep the literal key. See the [JetStream security docs](https://argoproj.github.io/argo-events/eventbus/jetstream/#security).
+
 ### Custom resource definitions
 
 Some users would prefer to install the CRDs _outside_ of the chart. You can disable the CRD installation of this chart by using `--set crds.install=false` when installing the chart.
@@ -101,11 +107,16 @@ done
 | configs.jetstream.streamConfig.maxMsgs | int | `1000000` | Maximum number of messages before expiring oldest message |
 | configs.jetstream.streamConfig.replicas | int | `3` | Number of replicas, defaults to 3 and requires minimal 3 |
 | configs.jetstream.streamConfig.retention | int | `0` | 0: Limits, 1: Interest, 2: WorkQueue |
-| configs.jetstream.versions[0].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.14.0"` |  |
-| configs.jetstream.versions[0].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.14.0"` |  |
-| configs.jetstream.versions[0].natsImage | string | `"nats:2.10.29"` |  |
+| configs.jetstream.versions[0].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.23.0"` |  |
+| configs.jetstream.versions[0].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.20.1"` |  |
+| configs.jetstream.versions[0].natsImage | string | `"nats:2.14.4"` |  |
 | configs.jetstream.versions[0].startCommand | string | `"/nats-server"` |  |
 | configs.jetstream.versions[0].version | string | `"latest"` |  |
+| configs.jetstream.versions[10].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.23.0"` |  |
+| configs.jetstream.versions[10].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.20.1"` |  |
+| configs.jetstream.versions[10].natsImage | string | `"nats:2.14.4"` |  |
+| configs.jetstream.versions[10].startCommand | string | `"/nats-server"` |  |
+| configs.jetstream.versions[10].version | string | `"2.14.4"` |  |
 | configs.jetstream.versions[1].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.14.0"` |  |
 | configs.jetstream.versions[1].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.14.0"` |  |
 | configs.jetstream.versions[1].natsImage | string | `"nats:2.10.10"` |  |
