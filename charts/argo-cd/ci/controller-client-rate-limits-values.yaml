@@ -1,0 +1,8 @@
+# Test application controller Kubernetes client rate limits
+crds:
+  keep: false
+
+configs:
+  params:
+    controller.k8s.client.qps: "100"
+    controller.k8s.client.burst: "200"

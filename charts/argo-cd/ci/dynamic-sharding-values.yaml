@@ -4,3 +4,8 @@ crds:
 
 controller:
   dynamicClusterDistribution: true
+
+configs:
+  params:
+    controller.k8s.client.qps: "100"
+    controller.k8s.client.burst: "200"
