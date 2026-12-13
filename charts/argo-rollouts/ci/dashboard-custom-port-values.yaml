@@ -1,0 +1,13 @@
+# Test the dashboard on a non-default port.
+# The readiness probe only passes if the dashboard listens on targetPort.
+# Do not deploy the CRDs as they are already present from the previous test
+installCRDs: false
+
+dashboard:
+  enabled: true
+  service:
+    targetPort: 8090
+  readinessProbe:
+    tcpSocket:
+      port: dashboard
+    periodSeconds: 5
