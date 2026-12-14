@@ -51,6 +51,11 @@ applicationsets:
     syncPolicy:
       # Set Application finalizer
       preserveResourcesOnDeletion: false
+    preservedFields:
+      annotations:
+      - notifications.argoproj.io/subscribe.on-sync-succeeded.slack
+      labels:
+      - team
     templatePatch: |
       spec:
         source:
