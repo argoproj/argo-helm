@@ -36,7 +36,7 @@ namespaceOverride: ""
 ## If you want to use this, please set `.Values.rbac.enabled` true as well.
 createClusterRoles: true
 
-# -- Extra arguments for argocd-image-updater not defined in `config.argocd`.
+# -- Extra arguments for argocd-image-updater not defined in `config`.
 # If a flag contains both key and value, they need to be split to a new entry.
 extraArgs: []
   # - --disable-kubernetes
@@ -155,6 +155,9 @@ config:
 
   # -- Argo CD Image Update log level
   log.level: "info"
+
+  # Namespaces to watch, e.g. "*" for all. Defaults to the namespace Image Updater runs in.
+  # watch.namespaces: "*"
 
   # -- Argo CD Image Updater registries list configuration. More information [here](https://argocd-image-updater.readthedocs.io/en/stable/configuration/registries/).
   registries: []

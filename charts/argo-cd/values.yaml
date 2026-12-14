@@ -924,6 +924,9 @@ controller:
   #    emptyDir: {}
 
   ## Application controller emptyDir volumes
+  # -- Volume sources for `home`, `tmp`. Unset entries use the component emptyDir settings.
+  existingVolumes: {}
+
   emptyDir:
     # -- EmptyDir size limit for application controller
     # @default -- `""` (defaults not set if not specified i.e. no size limit)
@@ -1372,6 +1375,9 @@ dex:
   volumes: []
 
   ## Dex server emptyDir volumes
+  # -- Volume sources for `staticFiles`, `dexConfig`. Unset entries use the component emptyDir settings.
+  existingVolumes: {}
+
   emptyDir:
     # -- EmptyDir size limit for Dex server
     # @default -- `""` (defaults not set if not specified i.e. no size limit)
@@ -1691,7 +1697,7 @@ redis:
       # -- Repository to use for the redis-exporter
       repository: ghcr.io/oliver006/redis_exporter
       # -- Tag to use for the redis-exporter
-      tag: v1.99.0
+      tag: v1.100.0
       # -- Image pull policy for the redis-exporter
       # @default -- `""` (defaults to global.image.imagePullPolicy)
       imagePullPolicy: ""
@@ -1984,7 +1990,7 @@ redis-ha:
     # -- Repository to use for the redis-exporter
     image: ghcr.io/oliver006/redis_exporter
     # -- Tag to use for the redis-exporter
-    tag: v1.99.0
+    tag: v1.100.0
   persistentVolume:
     # -- Configures persistence on Redis nodes
     enabled: false
@@ -2092,6 +2098,12 @@ externalRedis:
   secretAnnotations: {}
 
 redisSecretInit:
+  # -- (int) Maximum lifetime of the secret initialization Job in seconds
+  activeDeadlineSeconds: null
+  # -- (int) Maximum retries for the secret initialization Job
+  backoffLimit: null
+  # -- (bool) Override the ServiceAccount token mount policy on the secret initialization Pod
+  automountServiceAccountToken: null
   # -- Enable Redis secret initialization. If disabled, secret must be provisioned by alternative methods
   enabled: true
   # -- Redis secret-init name
@@ -2436,6 +2448,9 @@ server:
   #    emptyDir: {}
 
   ## Argo CD server emptyDir volumes
+  # -- Volume sources for `pluginsHome`, `tmp`, `extensions`. Unset entries use the component emptyDir settings.
+  existingVolumes: {}
+
   emptyDir:
     # -- EmptyDir size limit for the Argo CD server
     # @default -- `""` (defaults not set if not specified i.e. no size limit)
@@ -3721,6 +3736,9 @@ applicationSet:
   extraVolumes: []
 
   ## ApplicationSet controller emptyDir volumes
+  # -- Volume sources for `gpgKeyring`, `tmp`. Unset entries use the component emptyDir settings.
+  existingVolumes: {}
+
   emptyDir:
     # -- EmptyDir size limit for applicationSet controller
     # @default -- `""` (defaults not set if not specified i.e. no size limit)

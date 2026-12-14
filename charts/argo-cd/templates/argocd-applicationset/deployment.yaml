@@ -399,14 +399,18 @@ spec:
           configMap:
             name: argocd-gpg-keys-cm
         - name: gpg-keyring
-          {{- if .Values.applicationSet.emptyDir.sizeLimit }}
+          {{- if .Values.applicationSet.existingVolumes.gpgKeyring }}
+          {{- toYaml .Values.applicationSet.existingVolumes.gpgKeyring | nindent 10 }}
+          {{- else if .Values.applicationSet.emptyDir.sizeLimit }}
           emptyDir:
             sizeLimit: {{ .Values.applicationSet.emptyDir.sizeLimit }}
           {{- else }}
           emptyDir: {}
           {{- end }}
         - name: tmp
-          {{- if .Values.applicationSet.emptyDir.sizeLimit }}
+          {{- if .Values.applicationSet.existingVolumes.tmp }}
+          {{- toYaml .Values.applicationSet.existingVolumes.tmp | nindent 10 }}
+          {{- else if .Values.applicationSet.emptyDir.sizeLimit }}
           emptyDir:
             sizeLimit: {{ .Values.applicationSet.emptyDir.sizeLimit }}
           {{- else }}

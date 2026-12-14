@@ -13,6 +13,12 @@ metadata:
   labels:
     {{- include "argo-cd.labels" (dict "context" . "component" .Values.redisSecretInit.name "name" .Values.redisSecretInit.name) | nindent 4 }}
 spec:
+  {{- if ne .Values.redisSecretInit.activeDeadlineSeconds nil }}
+  activeDeadlineSeconds: {{ .Values.redisSecretInit.activeDeadlineSeconds }}
+  {{- end }}
+  {{- if ne .Values.redisSecretInit.backoffLimit nil }}
+  backoffLimit: {{ .Values.redisSecretInit.backoffLimit }}
+  {{- end }}
   ttlSecondsAfterFinished: 60
   template:
     metadata:
@@ -80,5 +86,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       dnsPolicy: {{ .Values.redisSecretInit.dnsPolicy }}
+      {{- if ne .Values.redisSecretInit.automountServiceAccountToken nil }}
+      automountServiceAccountToken: {{ .Values.redisSecretInit.automountServiceAccountToken }}
+      {{- end }}
       serviceAccountName: {{ include "argo-cd.redisSecretInit.serviceAccountName" . }}
 {{- end }}

@@ -581,7 +581,9 @@ spec:
       {{- end }}
       {{- if .Values.server.extensions.enabled }}
       - name: extensions
-        {{- if .Values.server.emptyDir.sizeLimit }}
+        {{- if .Values.server.existingVolumes.extensions }}
+        {{- toYaml .Values.server.existingVolumes.extensions | nindent 8 }}
+        {{- else if .Values.server.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.server.emptyDir.sizeLimit }}
         {{- else }}
@@ -589,14 +591,18 @@ spec:
         {{- end }}
       {{- end }}
       - name: plugins-home
-        {{- if .Values.server.emptyDir.sizeLimit }}
+        {{- if .Values.server.existingVolumes.pluginsHome }}
+        {{- toYaml .Values.server.existingVolumes.pluginsHome | nindent 8 }}
+        {{- else if .Values.server.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.server.emptyDir.sizeLimit }}
         {{- else }}
         emptyDir: {}
         {{- end }}
       - name: tmp
-        {{- if .Values.server.emptyDir.sizeLimit }}
+        {{- if .Values.server.existingVolumes.tmp }}
+        {{- toYaml .Values.server.existingVolumes.tmp | nindent 8 }}
+        {{- else if .Values.server.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.server.emptyDir.sizeLimit }}
         {{- else }}
