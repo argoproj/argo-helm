@@ -1425,6 +1425,7 @@ NAME: my-release
 | repoServer.metrics.serviceMonitor.scrapeTimeout | string | `""` | Prometheus ServiceMonitor scrapeTimeout. If empty, Prometheus uses the global scrape timeout unless it is less than the target's scrape interval value in which the latter is used. |
 | repoServer.metrics.serviceMonitor.selector | object | `{}` | Prometheus ServiceMonitor selector |
 | repoServer.metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
+| repoServer.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created repo server Pod should be ready without any of its containers crashing, for it to be considered available |
 | repoServer.name | string | `"repo-server"` | Repo server name |
 | repoServer.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by repo server |
 | repoServer.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |
@@ -1632,6 +1633,7 @@ NAME: my-release
 | server.metrics.serviceMonitor.scrapeTimeout | string | `""` | Prometheus ServiceMonitor scrapeTimeout. If empty, Prometheus uses the global scrape timeout unless it is less than the target's scrape interval value in which the latter is used. |
 | server.metrics.serviceMonitor.selector | object | `{}` | Prometheus ServiceMonitor selector |
 | server.metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
+| server.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created server Pod should be ready without any of its containers crashing, for it to be considered available |
 | server.name | string | `"server"` | Argo CD server name |
 | server.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by ArgoCD Server |
 | server.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |
@@ -1765,6 +1767,7 @@ NAME: my-release
 | dex.metrics.serviceMonitor.scheme | string | `""` | Prometheus ServiceMonitor scheme |
 | dex.metrics.serviceMonitor.selector | object | `{}` | Prometheus ServiceMonitor selector |
 | dex.metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
+| dex.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created Dex server Pod should be ready without any of its containers crashing, for it to be considered available |
 | dex.name | string | `"dex-server"` | Dex name |
 | dex.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by Dex server |
 | dex.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |
@@ -2131,6 +2134,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | applicationSet.metrics.serviceMonitor.scrapeTimeout | string | `""` | Prometheus ServiceMonitor scrapeTimeout. If empty, Prometheus uses the global scrape timeout unless it is less than the target's scrape interval value in which the latter is used. |
 | applicationSet.metrics.serviceMonitor.selector | object | `{}` | Prometheus ServiceMonitor selector |
 | applicationSet.metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
+| applicationSet.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created ApplicationSet controller Pod should be ready without any of its containers crashing, for it to be considered available |
 | applicationSet.name | string | `"applicationset-controller"` | ApplicationSet controller name string |
 | applicationSet.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by ApplicationSet controller |
 | applicationSet.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |
@@ -2231,6 +2235,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | notifications.metrics.serviceMonitor.scheme | string | `""` | Prometheus ServiceMonitor scheme |
 | notifications.metrics.serviceMonitor.selector | object | `{}` | Prometheus ServiceMonitor selector |
 | notifications.metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
+| notifications.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created notifications controller Pod should be ready without any of its containers crashing, for it to be considered available |
 | notifications.name | string | `"notifications-controller"` | Notifications controller name string |
 | notifications.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by notifications controller |
 | notifications.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |
@@ -2320,6 +2325,7 @@ To read more about this component, please read [Argo CD Manifest Hydrator] and [
 | commitServer.metrics.service.portName | string | `"metrics"` | Metrics service port name |
 | commitServer.metrics.service.servicePort | int | `8087` | Metrics service port |
 | commitServer.metrics.service.type | string | `"ClusterIP"` | Metrics service type |
+| commitServer.minReadySeconds | int | `0` | Minimum number of seconds for which a newly created commit server Pod should be ready without any of its containers crashing, for it to be considered available |
 | commitServer.name | string | `"commit-server"` | Commit server name |
 | commitServer.networkPolicy.create | bool | `false` (defaults to global.networkPolicy.create) | Default network policy rules used by commit server |
 | commitServer.nodeSelector | object | `{}` (defaults to global.nodeSelector) | [Node selector] |

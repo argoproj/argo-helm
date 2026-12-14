@@ -20,6 +20,9 @@ spec:
   strategy:
     {{- trim . | nindent 4 }}
   {{- end }}
+  {{- with .Values.commitServer.minReadySeconds }}
+  minReadySeconds: {{ . }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   selector:
     matchLabels:
