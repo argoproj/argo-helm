@@ -39,10 +39,10 @@ kubectl apply -k "https://github.com/argoproj/argo-workflows/manifests/base/crds
 Example for Argo CD:
 
 ```bash
-kubectl apply -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=<appVersion>"
+kubectl apply --server-side --force-conflicts -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=<appVersion>"
 
 # Eg. version v2.4.9
-kubectl apply -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=v2.4.9"
+kubectl apply --server-side --force-conflicts -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=v2.4.9"
 ```
 
 ### Security Policy
