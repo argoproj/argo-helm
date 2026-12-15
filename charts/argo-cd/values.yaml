@@ -1774,6 +1774,8 @@ redis:
 
   ## Probes for Redis server (optional)
   ## Ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  # -- CLI used by the standalone liveness and readiness probes (`redis-cli` or `valkey-cli`)
+  healthProbeCLI: redis-cli
   readinessProbe:
     # -- Enable Kubernetes liveness probe for Redis server
     enabled: false
