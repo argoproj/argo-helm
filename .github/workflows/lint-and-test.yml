@@ -91,6 +91,9 @@ jobs:
       - name: Check change fragments
         run: ./scripts/lint-changelog.sh
 
+      - name: Check charts for symbolic links
+        run: ./scripts/check-chart-symlinks.sh
+
       - name: Run docs-testing (helm-docs)
         id: helm-docs
         run: |

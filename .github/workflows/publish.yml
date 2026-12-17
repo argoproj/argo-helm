@@ -182,6 +182,10 @@ jobs:
           PGP_PASSPHRASE: "${{ secrets.PGP_PASSPHRASE }}"
         run: |
           set -euo pipefail
+          read -ra charts <<< "${CHARTS}"
+          # Runs before any key material is written, which a link could point at.
+          ./scripts/check-chart-symlinks.sh "${charts[@]}"
+
           signing_key=$(yq '.key' ./.github/configs/cr.yaml)
           if [[ -z "${signing_key}" || "${signing_key}" == "null" ]]; then
             echo "::error::No signing key name set in .github/configs/cr.yaml"
@@ -202,7 +206,6 @@ jobs:
 
           rm -rf .cr-release-packages
           mkdir -p .cr-release-packages
-          read -ra charts <<< "${CHARTS}"
           for chart in "${charts[@]}"; do
             echo "Packaging chart '${chart}'..."
             helm package "${chart}" \
