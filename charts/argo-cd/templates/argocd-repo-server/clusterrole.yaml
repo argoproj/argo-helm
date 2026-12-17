@@ -6,18 +6,5 @@ metadata:
   labels:
     {{- include "argo-cd.labels" (dict "context" . "component" .Values.repoServer.name "name" .Values.repoServer.name) | nindent 4 }}
 rules:
-  {{- with .Values.repoServer.clusterRoleRules.rules }}
-    {{- toYaml . | nindent 2 }}
-  {{- else }}
-  - apiGroups:
-    - '*'
-    resources:
-    - '*'
-    verbs:
-    - '*'
-  - nonResourceURLs:
-    - '*'
-    verbs:
-    - '*'
-  {{- end }}
+  {{- toYaml (.Values.repoServer.clusterRoleRules.rules | default list) | nindent 2 }}
 {{- end }}
