@@ -74,6 +74,12 @@ For full list of changes please check ArtifactHub [changelog].
 
 ## Upgrading
 
+### NEXT
+
+* With `clusterInstall: false` and `dashboard.enabled: true`, the chart now creates a Role and a RoleBinding named `<fullname>-dashboard` in the release namespace, bound to the dashboard ServiceAccount. If you added your own RBAC for the dashboard in a namespaced install, check it before upgrading:
+  * If your Role or RoleBinding is also named `<fullname>-dashboard` and is not managed by this release, `helm upgrade` fails with an ownership error. Delete it, or rename it, before upgrading.
+  * The new Role has the same rules as the dashboard ClusterRole. With the default `dashboard.readonly: false` this includes write verbs, which a narrower read-only Role of your own did not grant. Set `dashboard.readonly: true` to keep read-only access.
+
 ### To 2.0.0
 
 * The argo-rollouts dashboard is added to the template and can be enabled by setting `dashboard.enabled=true`.
