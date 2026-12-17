@@ -606,6 +606,30 @@ kubectl apply -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=<appVer
 kubectl apply -k "https://github.com/argoproj/argo-cd/manifests/crds?ref=v2.4.9"
 ```
 
+#### CRDs with `preserveUnknownFields: true`
+
+CRDs first created through the removed `apiextensions.k8s.io/v1beta1` API defaulted `spec.preserveUnknownFields` to `true`, so a cluster that has had the Argo CD CRDs since then may still have it.
+The chart's CRD templates don't set this field, so Helm upgrades leave it unchanged and it doesn't show up in `helm get manifest`.
+While it is `true`, the API server keeps fields that are not in the CRD schema instead of pruning them.
+
+Check your cluster:
+
+```bash
+kubectl get crd applications.argoproj.io applicationsets.argoproj.io appprojects.argoproj.io \
+  -o custom-columns=NAME:.metadata.name,PRESERVE_UNKNOWN_FIELDS:.spec.preserveUnknownFields
+```
+
+`<none>` means the field is unset, as the chart expects. If a CRD shows `true`, clear it once:
+
+```bash
+for crd in applications applicationsets appprojects; do
+  kubectl patch crd "$crd.argoproj.io" --type=merge -p '{"spec":{"preserveUnknownFields":false}}'
+done
+```
+
+The chart doesn't set `preserveUnknownFields: false` itself, because the API server doesn't store `false`.
+A tool that compares the rendered manifest with the live CRD, such as Argo CD managing its own installation, would then show a diff that never goes away.
+
 ## Changelog
 
 For full list of changes please check ArtifactHub [changelog].
