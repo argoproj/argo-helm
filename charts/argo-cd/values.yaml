@@ -48,6 +48,12 @@ global:
   # -- Runtime class name for all components
   runtimeClassName: ""
 
+  # -- (bool) Use the host user namespace for all components (`false` runs pods in a user namespace)
+  ## Requires Kubernetes 1.33+ and nodes with user namespace support. Pods with hostNetwork must keep host users.
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/
+  # @default -- `nil` (not set)
+  hostUsers:
+
   # -- Common labels for the all resources
   additionalLabels: {}
     # app: argo-cd
@@ -800,6 +806,10 @@ controller:
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
 
+  # -- (bool) Use the host user namespace for the application controller (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
+
   # -- Application controller heartbeat time
   # Ref: https://argo-cd.readthedocs.io/en/stable/operator-manual/dynamic-cluster-distribution/#working-of-dynamic-distribution
   heartbeatTime: 10
@@ -1214,6 +1224,10 @@ dex:
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
 
+  # -- (bool) Use the host user namespace for Dex (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
+
   # -- The number of Dex server pods to run
   ## Values above 1 need a persistent storage backend in `configs.cm."dex.config"`, the in-memory default does not share state.
   replicas: 1
@@ -1597,6 +1611,10 @@ redis:
   # -- Runtime class name for redis
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
+
+  # -- (bool) Use the host user namespace for Redis (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
 
   # -- Existing Secret name for the embedded Redis password. The Secret must contain the key `auth`.
   # Only used when `redisSecretInit.enabled` is `false`, otherwise the secret name is `argocd-redis`.
@@ -2131,6 +2149,10 @@ redisSecretInit:
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
 
+  # -- (bool) Use the host user namespace for the Redis secret-init Job (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
+
   # -- Annotations to be added to the Redis secret-init Job
   jobAnnotations: {}
 
@@ -2214,6 +2236,10 @@ server:
   # -- Runtime class name for the Argo CD server
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
+
+  # -- (bool) Use the host user namespace for the Argo CD server (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
 
   ## Argo CD server Horizontal Pod Autoscaler
   autoscaling:
@@ -3152,6 +3178,10 @@ repoServer:
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
 
+  # -- (bool) Use the host user namespace for the repo server (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
+
   ## Repo server Horizontal Pod Autoscaler
   autoscaling:
     # -- Enable Horizontal Pod Autoscaler ([HPA]) for the repo server
@@ -3634,6 +3664,10 @@ applicationSet:
   # -- Runtime class name for the ApplicationSet controller
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
+
+  # -- (bool) Use the host user namespace for the ApplicationSet controller (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
 
   ## ApplicationSet controller Pod Disruption Budget
   ## Ref: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
@@ -4169,6 +4203,10 @@ notifications:
   # -- Runtime class name for the notifications controller
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
+
+  # -- (bool) Use the host user namespace for the notifications controller (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
 
   ## Notifications controller Pod Disruption Budget
   ## Ref: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
@@ -4797,6 +4835,10 @@ commitServer:
   # -- Runtime class name for the commit server
   # @default -- `""` (defaults to global.runtimeClassName)
   runtimeClassName: ""
+
+  # -- (bool) Use the host user namespace for the commit server (`false` runs it in a user namespace)
+  # @default -- `nil` (defaults to global.hostUsers)
+  hostUsers:
 
   ## commit server controller image
   image:

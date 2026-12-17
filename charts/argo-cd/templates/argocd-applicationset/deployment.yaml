@@ -42,6 +42,9 @@ spec:
       {{- with .Values.applicationSet.runtimeClassName | default .Values.global.runtimeClassName }}
       runtimeClassName: {{ . }}
       {{- end }}
+      {{- with include "argo-cd.hostUsers" (list .Values.applicationSet.hostUsers .Values.global.hostUsers) }}
+      hostUsers: {{ . }}
+      {{- end }}
       {{- with .Values.applicationSet.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}

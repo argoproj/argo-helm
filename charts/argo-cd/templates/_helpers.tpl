@@ -264,6 +264,20 @@ Create the name of the commit-server service account to use
 {{- end -}}
 
 {{/*
+Resolve hostUsers for a component pod: the component value wins over global.hostUsers.
+Expects a list of the component value and the global value; renders nothing unless one is a boolean.
+*/}}
+{{- define "argo-cd.hostUsers" -}}
+{{- $component := index . 0 -}}
+{{- $global := index . 1 -}}
+{{- if kindIs "bool" $component -}}
+{{- $component -}}
+{{- else if kindIs "bool" $global -}}
+{{- $global -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Argo Configuration Preset Values (Influenced by Values configuration)
 */}}
 {{- define "argo-cd.config.cm.presets" -}}

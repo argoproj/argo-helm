@@ -53,6 +53,9 @@ spec:
       {{- with .Values.repoServer.runtimeClassName | default .Values.global.runtimeClassName }}
       runtimeClassName: {{ . }}
       {{- end }}
+      {{- with include "argo-cd.hostUsers" (list .Values.repoServer.hostUsers .Values.global.hostUsers) }}
+      hostUsers: {{ . }}
+      {{- end }}
       {{- with .Values.repoServer.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
