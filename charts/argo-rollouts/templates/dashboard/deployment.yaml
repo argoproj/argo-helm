@@ -52,6 +52,7 @@ spec:
         - dashboard
         - "--loglevel={{ .Values.dashboard.logging.level }}"
         - "--kloglevel={{ .Values.dashboard.logging.kloglevel }}"
+        - "--port={{ .Values.dashboard.service.targetPort }}"
         {{- with .Values.dashboard.rootPath }}
         - "--root-path={{ . }}"
         {{- end }}
