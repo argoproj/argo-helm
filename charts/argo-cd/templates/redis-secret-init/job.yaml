@@ -6,7 +6,9 @@ metadata:
   namespace: {{ include  "argo-cd.namespace" . | quote }}
   annotations:
     "helm.sh/hook": pre-install,pre-upgrade
-    "helm.sh/hook-delete-policy": before-hook-creation
+    {{- with .Values.redisSecretInit.hookDeletePolicy }}
+    "helm.sh/hook-delete-policy": {{ . }}
+    {{- end }}
     {{- range $key, $value := .Values.redisSecretInit.jobAnnotations }}
     {{ $key }}: {{ $value | quote }}
     {{- end }}

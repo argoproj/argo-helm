@@ -2108,6 +2108,10 @@ redisSecretInit:
   enabled: true
   # -- Redis secret-init name
   name: redis-secret-init
+  # -- Helm hook delete policy for the Redis secret-init Job, ServiceAccount, Role and RoleBinding.
+  # Comma-separated, for example `before-hook-creation,hook-succeeded` to also delete them after a successful run
+  ## Ref: https://helm.sh/docs/topics/charts_hooks/#hook-deletion-policies
+  hookDeletePolicy: before-hook-creation
 
   image:
     # -- Repository to use for the Redis secret-init Job
