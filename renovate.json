@@ -139,7 +139,9 @@
     {
       "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
       "extends": ["schedule:monthly"],
-      "updateNotScheduled": false
+      "updateNotScheduled": false,
+      "allowedVersions": "<45",
+      "description": ["Renovate 45 removed the docker CLI from its image, so ./scripts/helm-docs.sh (docker run) fails in postUpgradeTasks. Stay on 44 until helm-docs runs without docker"]
     }
   ]
 }
