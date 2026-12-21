@@ -74,7 +74,7 @@ See the [EventBus documentation](https://argoproj.github.io/argo-events/eventbus
 
 ## Upgrading
 
-### NEXT
+### 2.5.0
 
 The JetStream `latest` version now runs NATS 2.14.4, matching Argo Events v1.9.13. Every EventBus with `version: latest` upgrades from NATS 2.10.29 to 2.14.4. To stay on 2.10, set `version: 2.10.29` on the EventBus before upgrading.
 
