@@ -14,10 +14,15 @@ error() {
 for chart in $(git diff --name-only "${base}...HEAD" -- charts | cut -d / -f 2 | sort -u); do
   dir="charts/${chart}"
   [[ -f "${dir}/Chart.yaml" ]] || continue
-  # A new chart is released at the version its Chart.yaml sets.
-  git diff --quiet --diff-filter=A "${base}...HEAD" -- "${dir}/Chart.yaml" || continue
 
   mapfile -t fragments < <(git diff --name-only --diff-filter=A "${base}...HEAD" -- "${dir}/changes/*.yaml")
+  # A new chart is released at the version its Chart.yaml sets, which a fragment would bump.
+  if ! git diff --quiet --diff-filter=A "${base}...HEAD" -- "${dir}/Chart.yaml"; then
+    [[ ${#fragments[@]} -eq 0 ]] \
+      || error "${fragments[0]}" "${chart}: a new chart takes no change fragment. It is released at the version its Chart.yaml sets."
+    continue
+  fi
+
   if [[ ${#fragments[@]} -ne 1 ]]; then
     error "${dir}/Chart.yaml" "${chart}: add exactly one change fragment in ${dir}/changes/, found ${#fragments[@]}. See CONTRIBUTING.md#changelog."
   elif ! yq '.' "${fragments[0]}" > /dev/null 2>&1; then

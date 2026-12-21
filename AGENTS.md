@@ -23,7 +23,7 @@ Argo Helm is community maintained. A small group of volunteers reads every pull 
 
 Every change to a chart needs all of the following, including a change that only touches documentation:
 
-- Add a change fragment in `charts/<chart>/changes/`, as described in [CONTRIBUTING.md](CONTRIBUTING.md#changelog). Its `bump` is patch for backwards compatible fixes and app patch bumps, minor for new chart features, major for anything that breaks existing values.
+- Add a change fragment in `charts/<chart>/changes/`, as described in [CONTRIBUTING.md](CONTRIBUTING.md#changelog). A pull request that adds a new chart adds no fragment. Its `bump` is patch for backwards compatible fixes and app patch bumps, minor for new chart features, major for anything that breaks existing values.
 - Don't edit `version` or `artifacthub.io/changes` in `Chart.yaml`. The publish workflow writes both after the pull request merges. Title a new Upgrading section in `README.md.gotmpl` `### NEXT`, not with a version number.
 - Run `./scripts/helm-docs.sh` if you touched `values.yaml` or `README.md.gotmpl`. Never hand-edit a chart's `README.md`, it is generated. If the script changes README files in charts you did not touch, revert those.
 - Keep new values backwards compatible. A new value needs a default that leaves existing installations rendering exactly as before.

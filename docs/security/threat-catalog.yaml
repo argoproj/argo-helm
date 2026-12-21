@@ -87,13 +87,17 @@ threats:
       Mitigation: scripts/lint-changelog.sh runs in the chart-test job of
       .github/workflows/lint-and-test.yml on every pull request. It requires
       bump to be major, minor, or patch, kind to be one of six fixed values, and
-      description to be a string. It also rejects pull requests that edit
-      version or artifacthub.io/changes in Chart.yaml. scripts/fold-changes.sh
-      never evaluates fragment text as code: it matches bump with grep -x,
-      re-serializes kind and description with yq, and indents that output under
-      the annotation's block scalar. The commit message holds only chart paths
-      and computed versions. The fold job in .github/workflows/publish.yml runs
-      the script with a contents: read token and persist-credentials: false.
+      description to be a string. It rejects any fragment in a pull request that
+      adds a chart, and rejects pull requests that edit version or
+      artifacthub.io/changes in an existing Chart.yaml. scripts/fold-changes.sh
+      does not rely on that lint. It stops unless the chart version is
+      MAJOR.MINOR.PATCH in digits before Bash arithmetic sees it, because
+      arithmetic reads a name as a variable and runs $(...) in an array subscript. It matches bump with
+      grep -x, re-serializes kind and description with yq, and indents that
+      output under the annotation's block scalar. The commit message holds only
+      chart paths and computed versions. The fold job in
+      .github/workflows/publish.yml runs the script with a contents: read token
+      and persist-credentials: false.
     group: tampering
     capabilities:
       - reference-id: ARGO.HELM.RELEASE.CAPS

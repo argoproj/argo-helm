@@ -10,7 +10,14 @@ for changes_dir in charts/*/changes; do
   chart_yaml="${chart_dir}/Chart.yaml"
 
   bumps=$(yq ea -N '.bump' "${fragments[@]}")
-  IFS=. read -r major minor patch <<< "$(yq '.version' "${chart_yaml}")"
+  current=$(yq '.version' "${chart_yaml}")
+  # Bash arithmetic reads a name in its operands as a variable, evaluates that variable's
+  # value in turn and runs $(...) in an array subscript, so only digits may reach $((...)).
+  if [[ ! ${current} =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+    echo "::error file=${chart_yaml}::version must be MAJOR.MINOR.PATCH to fold change fragments into it." >&2
+    exit 1
+  fi
+  IFS=. read -r major minor patch <<< "${current}"
   if grep -qx major <<< "${bumps}"; then
     major=$((major + 1)); minor=0; patch=0
   elif grep -qx minor <<< "${bumps}"; then
