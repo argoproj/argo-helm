@@ -212,7 +212,7 @@ For full list of changes please check ArtifactHub [changelog].
 | dashboard.service.nodePort | int | `nil` | Service nodePort |
 | dashboard.service.port | int | `3100` | Service port |
 | dashboard.service.portName | string | `"dashboard"` | Service port name |
-| dashboard.service.targetPort | int | `3100` | Service target port |
+| dashboard.service.targetPort | int | `3100` | Port the dashboard container listens on (passed to the dashboard as `--port`) and the Service targets |
 | dashboard.service.type | string | `"ClusterIP"` | Sets the type of the Service |
 | dashboard.serviceAccount.annotations | object | `{}` | Annotations to add to the dashboard service account |
 | dashboard.serviceAccount.create | bool | `true` | Specifies whether a dashboard service account should be created |
