@@ -1825,6 +1825,20 @@ NAME: my-release
 
 ### Option 1 - Single Redis instance (default option)
 
+To run standalone Valkey with its native CLI for both health probes, use these values.
+
+```yaml
+redis:
+  image:
+    repository: valkey/valkey
+    tag: 8.0.11-alpine
+  healthProbeCLI: valkey-cli
+  livenessProbe:
+    enabled: true
+  readinessProbe:
+    enabled: true
+```
+
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | redis.affinity | object | `{}` (defaults to global.affinity preset) | Assign custom [affinity] rules to the deployment |
@@ -1861,6 +1875,7 @@ NAME: my-release
 | redis.exporter.resources | object | `{}` | Resource limits and requests for redis-exporter sidecar |
 | redis.extraArgs | list | `[]` | Additional command line arguments to pass to redis-server |
 | redis.extraContainers | list | `[]` | Additional containers to be added to the redis pod |
+| redis.healthProbeCLI | string | `"redis-cli"` | CLI used by the standalone liveness and readiness probes (`redis-cli` or `valkey-cli`) |
 | redis.hostNetwork | bool | `false` | Host Network for redis pods |
 | redis.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Redis image pull policy |
 | redis.image.repository | string | `"ecr-public.aws.com/docker/library/redis"` | Redis repository |
