@@ -172,3 +172,16 @@ full path. Images from any other registry are returned unchanged:
   {{- .image -}}
 {{- end -}}
 {{- end }}
+
+{{/*
+Return a JetStream store size. Numbers in a values file are floats, so a size in
+bytes would render as 1.073741824e+09, which nats-server cannot parse. Strings
+such as 1G are returned unchanged.
+*/}}
+{{- define "argo-events.jetstreamStoreSize" -}}
+{{- if kindIs "float64" . -}}
+  {{- int64 . -}}
+{{- else -}}
+  {{- . -}}
+{{- end -}}
+{{- end }}
