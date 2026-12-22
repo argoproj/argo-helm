@@ -1,0 +1,73 @@
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: application-sync
+spec:
+  timeouts:
+    assert: 5m
+    cleanup: 3m
+  catch:
+    - describe:
+        apiVersion: argoproj.io/v1alpha1
+        kind: Application
+        name: guestbook
+    - podLogs:
+        selector: app.kubernetes.io/component=application-controller
+        tail: 100
+    - podLogs:
+        selector: app.kubernetes.io/component=repo-server
+        tail: 100
+    - events: {}
+  steps:
+    - name: install
+      try:
+        - script:
+            timeout: 11m
+            env:
+              - name: NAMESPACE
+                value: ($namespace)
+            content: |
+              helm install argocd ../.. \
+                --namespace "$NAMESPACE" \
+                --values ../default-values.yaml \
+                --wait --timeout 10m
+      cleanup:
+        - script:
+            timeout: 3m
+            env:
+              - name: NAMESPACE
+                value: ($namespace)
+            content: |
+              helm uninstall argocd --namespace "$NAMESPACE" \
+                --ignore-not-found --wait --timeout 2m
+    - name: sync-guestbook
+      try:
+        - apply:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Application
+              metadata:
+                name: guestbook
+              spec:
+                project: default
+                source:
+                  repoURL: https://github.com/argoproj/argocd-example-apps.git
+                  # Pin the fixture so upstream example changes cannot break CI.
+                  targetRevision: 8088f4c0d970abb09e250248cc97e35623447cb5
+                  path: guestbook
+                destination:
+                  server: https://kubernetes.default.svc
+                  namespace: ($namespace)
+                syncPolicy:
+                  automated: {}
+        - assert:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Application
+              metadata:
+                name: guestbook
+              status:
+                sync:
+                  status: Synced
+                health:
+                  status: Healthy

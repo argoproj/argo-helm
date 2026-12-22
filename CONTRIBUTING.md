@@ -180,6 +180,16 @@ The linting can be invoked manually with the following command:
 
 CI runs on every pull request. The `chart-test` job lints each changed chart with chart-testing, checks its change fragment, then installs it on a kind cluster once for each values file in the chart's `ci/` directory. Other jobs validate the Artifact Hub metadata, the pull request title, and the workflows and scripts. A pull request cannot merge until the required checks pass.
 
+After `ct install`, changes to `argo-cd` also run a Chainsaw smoke test. It installs the chart with `ci/default-values.yaml`, creates a guestbook Application, and waits for it to become `Synced` and `Healthy`. On failure it prints the Application, cluster events, and application-controller and repo-server logs before cleanup.
+
+To run it locally, build the chart dependencies as described below, install the Chainsaw version pinned in `.github/workflows/lint-and-test.yml`, and point your kubeconfig at a disposable cluster:
+
+```shell
+chainsaw test --test-dir charts/argo-cd/ci/application-sync
+```
+
+The test creates its own namespace and uninstalls its Helm release afterwards. Use a disposable cluster because the chart also installs cluster-scoped resources, including CRDs.
+
 ### Maintaining Tests
 
 A pull request that adds or changes chart behavior behind a value must add or update a values file in that chart's `ci/` directory, so `ct install` exercises the new behavior. Reviewers ask for one when it is missing.
