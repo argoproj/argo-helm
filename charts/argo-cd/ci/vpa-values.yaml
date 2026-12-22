@@ -16,8 +16,24 @@ controller:
 server:
   vpa:
     enabled: true
+    containerPolicy:
+      minAllowed:
+        cpu: 100m
+    additionalContainerPolicies:
+      - containerName: istio-proxy
+        minAllowed:
+          cpu: 50m
+          memory: 64Mi
+        maxAllowed:
+          cpu: 500m
+          memory: 512Mi
 
 repoServer:
+  vpa:
+    enabled: true
+
+commitServer:
+  enabled: true
   vpa:
     enabled: true
 

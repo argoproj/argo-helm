@@ -1347,6 +1347,7 @@ NAME: my-release
 | controller.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to the application controller |
 | controller.volumeMounts | list | `[]` | Additional volumeMounts to the application controller main container |
 | controller.volumes | list | `[]` | Additional volumes to the application controller pod |
+| controller.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | controller.vpa.annotations | object | `{}` | Annotations to be added to application controller vpa |
 | controller.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for application controller container |
 | controller.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the application controller |
@@ -1471,6 +1472,7 @@ NAME: my-release
 | repoServer.useEphemeralHelmWorkingDir | bool | `true` | Toggle the usage of a ephemeral Helm working directory |
 | repoServer.volumeMounts | list | `[]` | Additional volumeMounts to the repo server main container |
 | repoServer.volumes | list | `[]` | Additional volumes to the repo server pod |
+| repoServer.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | repoServer.vpa.annotations | object | `{}` | Annotations to be added to repo server vpa |
 | repoServer.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for repo server container |
 | repoServer.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the repo server |
@@ -1696,6 +1698,7 @@ NAME: my-release
 | server.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to the Argo CD server |
 | server.volumeMounts | list | `[]` | Additional volumeMounts to the server main container |
 | server.volumes | list | `[]` | Additional volumes to the server pod |
+| server.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | server.vpa.annotations | object | `{}` | Annotations to be added to Argo CD server vpa |
 | server.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for Argo CD server container |
 | server.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the Argo CD server |
@@ -1813,6 +1816,7 @@ NAME: my-release
 | dex.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to dex |
 | dex.volumeMounts | list | `[]` | Additional volumeMounts to the dex main container |
 | dex.volumes | list | `[]` | Additional volumes to the dex pod |
+| dex.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | dex.vpa.annotations | object | `{}` | Annotations to be added to Dex server vpa |
 | dex.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for Dex server container |
 | dex.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the Dex server |
@@ -1929,6 +1933,7 @@ NAME: my-release
 | redis.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to redis |
 | redis.volumeMounts | list | `[]` | Additional volumeMounts to the redis container |
 | redis.volumes | list | `[]` | Additional volumes to the redis pod |
+| redis.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | redis.vpa.annotations | object | `{}` | Annotations to be added to Redis vpa |
 | redis.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for Redis container |
 | redis.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the Redis |
@@ -2171,6 +2176,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | applicationSet.terminationGracePeriodSeconds | int | `30` | terminationGracePeriodSeconds for container lifecycle hook |
 | applicationSet.tolerations | list | `[]` (defaults to global.tolerations) | [Tolerations] for use with node taints |
 | applicationSet.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to the ApplicationSet controller |
+| applicationSet.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | applicationSet.vpa.annotations | object | `{}` | Annotations to be added to ApplicationSet controller vpa |
 | applicationSet.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for ApplicationSet controller container |
 | applicationSet.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the ApplicationSet controller |
@@ -2274,6 +2280,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | notifications.tolerations | list | `[]` (defaults to global.tolerations) | [Tolerations] for use with node taints |
 | notifications.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to the application controller |
 | notifications.triggers | object | `{}` | The trigger defines the condition when the notification should be sent |
+| notifications.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | notifications.vpa.annotations | object | `{}` | Annotations to be added to notifications controller vpa |
 | notifications.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for notifications controller container |
 | notifications.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the notifications controller |
@@ -2352,6 +2359,7 @@ To read more about this component, please read [Argo CD Manifest Hydrator] and [
 | commitServer.terminationGracePeriodSeconds | int | `30` | terminationGracePeriodSeconds for container lifecycle hook |
 | commitServer.tolerations | list | `[]` (defaults to global.tolerations) | [Tolerations] for use with node taints |
 | commitServer.topologySpreadConstraints | list | `[]` (defaults to global.topologySpreadConstraints) | Assign custom [TopologySpreadConstraints] rules to the commit server |
+| commitServer.vpa.additionalContainerPolicies | list | `[]` | Additional VPA container policies appended after the main container policy, e.g. for injected sidecars |
 | commitServer.vpa.annotations | object | `{}` | Annotations to be added to commit server vpa |
 | commitServer.vpa.containerPolicy | object | `{}` | Controls how VPA computes the recommended resources for commit server container |
 | commitServer.vpa.enabled | bool | `false` | Deploy a [VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically/) for the commit server |

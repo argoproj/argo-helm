@@ -32,4 +32,7 @@ spec:
     {{ with .Values.commitServer.vpa.containerPolicy }}
     {{- toYaml . | nindent 6 }}
     {{- end }}
+    {{- with .Values.commitServer.vpa.additionalContainerPolicies }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 {{- end }}
