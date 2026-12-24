@@ -1573,6 +1573,10 @@ dex:
     #   maxSurge: 25%
     #   maxUnavailable: 25%
 
+  # -- Minimum number of seconds for which a newly created Dex server Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
+
   # Default Dex server's network policy
   networkPolicy:
     # -- Default network policy rules used by Dex server
@@ -2592,6 +2596,10 @@ server:
     #   maxSurge: 25%
     #   maxUnavailable: 25%
 
+  # -- Minimum number of seconds for which a newly created server Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
+
   # TLS certificate configuration via cert-manager
   ## Ref: https://argo-cd.readthedocs.io/en/stable/operator-manual/tls/#tls-certificates-used-by-argocd-server
   certificate:
@@ -3500,6 +3508,10 @@ repoServer:
     #   maxSurge: 25%
     #   maxUnavailable: 25%
 
+  # -- Minimum number of seconds for which a newly created repo server Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
+
   # -- Priority class for the repo server pods
   # @default -- `""` (defaults to global.priorityClassName)
   priorityClassName: ""
@@ -3941,6 +3953,10 @@ applicationSet:
     # rollingUpdate:
     #   maxSurge: 25%
     #   maxUnavailable: 25%
+
+  # -- Minimum number of seconds for which a newly created ApplicationSet controller Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
 
   # -- Priority class for the ApplicationSet controller pods
   # @default -- `""` (defaults to global.priorityClassName)
@@ -4476,6 +4492,10 @@ notifications:
   deploymentStrategy:
     type: Recreate
 
+  # -- Minimum number of seconds for which a newly created notifications controller Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
+
   # -- Priority class for the notifications controller pods
   # @default -- `""` (defaults to global.priorityClassName)
   priorityClassName: ""
@@ -4989,6 +5009,10 @@ commitServer:
     # rollingUpdate:
     #   maxSurge: 25%
     #   maxUnavailable: 25%
+
+  # -- Minimum number of seconds for which a newly created commit server Pod should be ready without any of its containers crashing, for it to be considered available
+  ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds
+  minReadySeconds: 0
 
   # -- Priority class for the commit server pods
   # @default -- `""` (defaults to global.priorityClassName)
