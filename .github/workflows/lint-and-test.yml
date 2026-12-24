@@ -152,3 +152,13 @@ jobs:
       - name: Run chart-testing (install)
         run: ct install --config ./.github/configs/ct-install.yaml
         if: steps.list-changed.outputs.changed == 'true'
+
+      - name: Set up Chainsaw
+        if: contains(steps.list-changed.outputs.changed_charts, 'charts/argo-cd')
+        uses: kyverno/action-install-chainsaw@1223ef75bedeb59c4e7b5455463d4316e76dff01 # v0.2.15
+        with:
+          release: v0.2.15
+
+      - name: Test Argo CD application sync
+        if: contains(steps.list-changed.outputs.changed_charts, 'charts/argo-cd')
+        run: chainsaw test --test-dir charts/argo-cd/ci/application-sync
