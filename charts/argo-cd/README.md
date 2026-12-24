@@ -1156,6 +1156,7 @@ NAME: my-release
 | global.extraVolumeMounts | list | `[]` | Extra volume mounts to add to all deployed Deployments and StatefulSets |
 | global.extraVolumes | list | `[]` | Extra volumes to add to all deployed Deployments and StatefulSets |
 | global.hostAliases | list | `[]` | Mapping between IP and hostnames that will be injected as entries in the pod's hosts files |
+| global.hostUsers | bool | `nil` (not set) | Use the host user namespace for all components (`false` runs pods in a user namespace) |
 | global.image.imagePullPolicy | string | `"IfNotPresent"` | If defined, a imagePullPolicy applied to all Argo CD deployments |
 | global.image.repository | string | `"quay.io/argoproj/argocd"` | If defined, a repository applied to all Argo CD deployments |
 | global.image.tag | string | `""` | Overrides the global Argo CD image tag whose default is the chart appVersion |
@@ -1264,6 +1265,7 @@ NAME: my-release
 | controller.extraContainers | list | `[]` | Additional containers to be added to the application controller pod |
 | controller.heartbeatTime | int | `10` | Application controller heartbeat time Ref: https://argo-cd.readthedocs.io/en/stable/operator-manual/dynamic-cluster-distribution/#working-of-dynamic-distribution |
 | controller.hostNetwork | bool | `false` | Host Network for application controller pods |
+| controller.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the application controller (`false` runs it in a user namespace) |
 | controller.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the application controller |
 | controller.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the application controller |
 | controller.image.tag | string | `""` (defaults to global.image.tag) | Tag to use for the application controller |
@@ -1393,6 +1395,7 @@ NAME: my-release
 | repoServer.extraArgs | list | `[]` | Additional command line arguments to pass to repo server |
 | repoServer.extraContainers | list | `[]` | Additional containers to be added to the repo server pod |
 | repoServer.hostNetwork | bool | `false` | Host Network for Repo server pods |
+| repoServer.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the repo server (`false` runs it in a user namespace) |
 | repoServer.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the repo server |
 | repoServer.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the repo server |
 | repoServer.image.tag | string | `""` (defaults to global.image.tag) | Tag to use for the repo server |
@@ -1548,6 +1551,7 @@ NAME: my-release
 | server.grpcroute.parentRefs | list | `[]` (See [values.yaml]) | Gateway API parentRefs for the GRPCRoute |
 | server.grpcroute.rules | list | `[]` (See [values.yaml]) | GRPCRoute rules configuration |
 | server.hostNetwork | bool | `false` | Host Network for Server pods |
+| server.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the Argo CD server (`false` runs it in a user namespace) |
 | server.httproute.annotations | object | `{}` | Additional HTTPRoute annotations |
 | server.httproute.enabled | bool | `false` | Enable HTTPRoute resource for Argo CD server (Gateway API) |
 | server.httproute.hostnames | list | `[]` (See [values.yaml]) | List of hostnames for the HTTPRoute |
@@ -1732,6 +1736,7 @@ NAME: my-release
 | dex.existingVolumes | object | `{}` | Volume sources for `staticFiles`, `dexConfig`. Unset entries use the component emptyDir settings. |
 | dex.extraArgs | list | `[]` | Additional command line arguments to pass to the Dex server |
 | dex.extraContainers | list | `[]` | Additional containers to be added to the dex pod |
+| dex.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for Dex (`false` runs it in a user namespace) |
 | dex.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Dex imagePullPolicy |
 | dex.image.repository | string | `"ghcr.io/dexidp/dex"` | Dex image repository |
 | dex.image.tag | string | `"v2.46.1"` | Dex image tag |
@@ -1862,6 +1867,7 @@ NAME: my-release
 | redis.extraArgs | list | `[]` | Additional command line arguments to pass to redis-server |
 | redis.extraContainers | list | `[]` | Additional containers to be added to the redis pod |
 | redis.hostNetwork | bool | `false` | Host Network for redis pods |
+| redis.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for Redis (`false` runs it in a user namespace) |
 | redis.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Redis image pull policy |
 | redis.image.repository | string | `"ecr-public.aws.com/docker/library/redis"` | Redis repository |
 | redis.image.tag | string | `"8.6.4-alpine"` | Redis tag |
@@ -2013,6 +2019,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | redisSecretInit.enabled | bool | `true` | Enable Redis secret initialization. If disabled, secret must be provisioned by alternative methods |
 | redisSecretInit.extraArgs | list | `[]` | Additional command line arguments for the Redis secret-init Job |
 | redisSecretInit.hostNetwork | bool | `false` | Host Network for redis-secret-init pods |
+| redisSecretInit.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the Redis secret-init Job (`false` runs it in a user namespace) |
 | redisSecretInit.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the Redis secret-init Job |
 | redisSecretInit.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the Redis secret-init Job |
 | redisSecretInit.image.tag | string | `""` (defaults to global.image.tag) | Tag to use for the Redis secret-init Job |
@@ -2069,6 +2076,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | applicationSet.extraEnvFrom | list | `[]` (See [values.yaml]) | envFrom to pass to the ApplicationSet controller |
 | applicationSet.extraVolumeMounts | list | `[]` | List of extra mounts to add (normally used with extraVolumes) |
 | applicationSet.extraVolumes | list | `[]` | List of extra volumes to add |
+| applicationSet.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the ApplicationSet controller (`false` runs it in a user namespace) |
 | applicationSet.httproute.annotations | object | `{}` | Additional HTTPRoute annotations |
 | applicationSet.httproute.enabled | bool | `false` | Enable HTTPRoute resource for Argo CD Applicationset Webhook (Gateway API) |
 | applicationSet.httproute.hostnames | list | `[]` (See [values.yaml]) | List of hostnames for the HTTPRoute |
@@ -2204,6 +2212,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | notifications.extraEnvFrom | list | `[]` (See [values.yaml]) | envFrom to pass to the notifications controller |
 | notifications.extraVolumeMounts | list | `[]` | List of extra mounts to add (normally used with extraVolumes) |
 | notifications.extraVolumes | list | `[]` | List of extra volumes to add |
+| notifications.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the notifications controller (`false` runs it in a user namespace) |
 | notifications.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the notifications controller |
 | notifications.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the notifications controller |
 | notifications.image.tag | string | `""` (defaults to global.image.tag) | Tag to use for the notifications controller |
@@ -2304,6 +2313,7 @@ To read more about this component, please read [Argo CD Manifest Hydrator] and [
 | commitServer.extraEnvFrom | list | `[]` (See [values.yaml]) | envFrom to pass to the commit server |
 | commitServer.extraVolumeMounts | list | `[]` | List of extra mounts to add (normally used with extraVolumes) |
 | commitServer.extraVolumes | list | `[]` | List of extra volumes to add |
+| commitServer.hostUsers | bool | `nil` (defaults to global.hostUsers) | Use the host user namespace for the commit server (`false` runs it in a user namespace) |
 | commitServer.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the commit server |
 | commitServer.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the commit server |
 | commitServer.image.tag | string | `""` (defaults to global.image.tag) | Tag to use for the commit server |

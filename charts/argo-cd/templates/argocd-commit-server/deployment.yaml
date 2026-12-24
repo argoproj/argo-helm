@@ -41,6 +41,9 @@ spec:
       {{- with .Values.commitServer.runtimeClassName | default .Values.global.runtimeClassName }}
       runtimeClassName: {{ . }}
       {{- end }}
+      {{- with include "argo-cd.hostUsers" (list .Values.commitServer.hostUsers .Values.global.hostUsers) }}
+      hostUsers: {{ . }}
+      {{- end }}
       {{- with .Values.commitServer.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
