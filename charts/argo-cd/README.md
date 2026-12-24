@@ -2012,6 +2012,7 @@ If you use an External Redis (See Option 3 above), this Job is not deployed.
 | redisSecretInit.dnsPolicy | string | `"ClusterFirst"` | Alternative DNS policy for Redis secret-init Job |
 | redisSecretInit.enabled | bool | `true` | Enable Redis secret initialization. If disabled, secret must be provisioned by alternative methods |
 | redisSecretInit.extraArgs | list | `[]` | Additional command line arguments for the Redis secret-init Job |
+| redisSecretInit.hookDeletePolicy | string | `"before-hook-creation"` | Helm hook delete policy for the Redis secret-init Job, ServiceAccount, Role and RoleBinding. Comma-separated, for example `before-hook-creation,hook-succeeded` to also delete them after a successful run |
 | redisSecretInit.hostNetwork | bool | `false` | Host Network for redis-secret-init pods |
 | redisSecretInit.image.imagePullPolicy | string | `""` (defaults to global.image.imagePullPolicy) | Image pull policy for the Redis secret-init Job |
 | redisSecretInit.image.repository | string | `""` (defaults to global.image.repository) | Repository to use for the Redis secret-init Job |
