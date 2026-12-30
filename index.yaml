@@ -34784,6 +34784,32 @@ entries:
   argo-rollouts:
   - annotations:
       artifacthub.io/changes: |
+        - kind: changed
+          description: Grant the controller's leader election lease permissions through a namespaced Role, and drop the unused lease permissions from the dashboard ClusterRole
+      artifacthub.io/signKey: |
+        fingerprint: 2B8F22F57260EFA67BE1C5824B11F800CD9D2252
+        url: https://argoproj.github.io/argo-helm/pgp_keys.asc
+    apiVersion: v2
+    appVersion: v1.11.0
+    created: "2026-12-30T13:34:46.126440924Z"
+    description: A Helm chart for Argo Rollouts
+    digest: a018400535934eec3592f2af823a2a3034a8543843f8f2260007ab94fa2341cd
+    home: https://github.com/argoproj/argo-helm
+    icon: https://argoproj.github.io/argo-rollouts/assets/logo.png
+    keywords:
+    - argoproj
+    - argo-rollouts
+    maintainers:
+    - name: argoproj
+      url: https://argoproj.github.io/
+    name: argo-rollouts
+    sources:
+    - https://github.com/argoproj/argo-rollouts
+    urls:
+    - https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.44.3/argo-rollouts-2.44.3.tgz
+    version: 2.44.3
+  - annotations:
+      artifacthub.io/changes: |
         - kind: fixed
           description: Pass dashboard.service.targetPort to the dashboard as --port so it listens on the port the Service targets
       artifacthub.io/signKey: |
@@ -48710,4 +48736,4 @@ entries:
     urls:
     - argocd-notifications-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-30T07:45:40.713702903Z"
+generated: "2026-12-30T13:34:46.127573202Z"
