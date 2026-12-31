@@ -48,6 +48,16 @@ For full list of changes please check ArtifactHub [changelog].
 
 Highlighted versions provide information about additional steps that should be performed by user when upgrading to newer version.
 
+### NEXT
+
+This release mounts the webhook TLS secret at `/app/config/webhook/tls` and the Argo CD `argocd-tls-certs-cm` ConfigMap at `/app/config/tls`, the same paths as the upstream install manifest. The minimum supported app version is now v1.4.0. Check the following before upgrading:
+
+- If you pin `image.tag` to v1.3.x or older, the webhook no longer finds its certificate. Those versions only read `/app/config/tls/tls.*`, which now holds `argocd-tls-certs-cm`, so the webhook falls back to a self-signed certificate while the pod stays Ready.
+- If you set `TLS_CERT_PATH`/`TLS_KEY_PATH` or `--tls-cert-path`/`--tls-key-path` to `/app/config/tls/tls.*` through `extraEnv` or `extraArgs`, change them to `/app/config/webhook/tls/tls.*` or remove them. Explicit paths skip the legacy fallback.
+- If `volumeMounts` already has an entry at `/app/config/webhook/tls` or `/app/config/tls`, or `volumes` has a volume named `argocd-tls-certs`, remove it. Otherwise the rendered Deployment has duplicates and `helm upgrade` fails.
+- When the chart runs in the Argo CD namespace, as recommended, `argocd-tls-certs-cm` now also sets image-updater's TLS trust. A key that matches a registry hostname becomes a trusted root CA for that registry, and for Git over HTTPS it replaces the system roots for that host. Anyone who can edit that ConfigMap controls this trust, as with Argo CD.
+- For a registry in `registries.conf` with no `ca_file` and `insecure: false`, a non-PEM value under its hostname in `argocd-tls-certs-cm` now stops the controller from starting.
+
 ### 1.2.0 (app version 1.2.0)
 
 Starting with this release, the webhook server runs with **TLS enabled by default**. If you previously relied on plain HTTP, you must explicitly opt out by setting the `--disable-tls` flag or the `DISABLE_TLS` environment variable like below.
