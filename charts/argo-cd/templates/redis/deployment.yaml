@@ -66,6 +66,16 @@ spec:
       - name: {{ .Values.redis.name }}
         image: {{ .Values.redis.image.repository }}:{{ .Values.redis.image.tag }}
         imagePullPolicy: {{ default .Values.global.image.imagePullPolicy .Values.redis.image.imagePullPolicy }}
+        {{- /* The password goes to redis-server as a config file on stdin, hex-escaped, so it is never in a process's argv */}}
+        command:
+        - sh
+        - -c
+        - |
+          [ -n "$REDIS_PASSWORD" ] || { echo "REDIS_PASSWORD is empty" >&2; exit 1; }
+          exec redis-server "$@" - <<EOF
+          requirepass "$(printf '%s' "$REDIS_PASSWORD" | od -An -v -tx1 | tr -d ' \n' | sed 's/../\\x&/g')"
+          EOF
+        - redis-server
         args:
         {{- with .Values.redis.extraArgs }}
           {{- toYaml . | nindent 8 }}
@@ -74,7 +84,6 @@ spec:
         - ""
         - --appendonly
         - "no"
-        - --requirepass $(REDIS_PASSWORD)
         {{- if .Values.redis.tls.enabled }}
         - --port
         - "0"
