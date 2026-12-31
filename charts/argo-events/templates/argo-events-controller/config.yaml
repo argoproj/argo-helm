@@ -23,8 +23,8 @@ data:
         settings: |
           # https://docs.nats.io/running-a-nats-service/configuration#jetstream
           # Only configure "max_memory_store" or "max_file_store", do not set "store_dir" as it has been hardcoded.
-          max_memory_store: {{ .Values.configs.jetstream.settings.maxMemoryStore | default -1 }}
-          max_file_store: {{ .Values.configs.jetstream.settings.maxFileStore | default -1 }}
+          max_memory_store: {{ include "argo-events.jetstreamStoreSize" (.Values.configs.jetstream.settings.maxMemoryStore | default -1) }}
+          max_file_store: {{ include "argo-events.jetstreamStoreSize" (.Values.configs.jetstream.settings.maxFileStore | default -1) }}
         # The default properties of the streams to be created in this JetStream service
         streamConfig: |
           maxMsgs: {{ .Values.configs.jetstream.streamConfig.maxMsgs }}
