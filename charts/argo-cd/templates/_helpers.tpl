@@ -57,6 +57,23 @@ Create the name of the dex service account to use
 {{- end -}}
 
 {{/*
+Create the redis-ha subchart's fullname. Mirrors the subchart's "redis-ha.fullname" helper,
+which only exists when the redis-ha dependency is the DandyDeveloper chart, not another chart aliased to it.
+*/}}
+{{- define "argo-cd.redis-ha.fullname" -}}
+{{- if .Values.fullnameOverride -}}
+{{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- $name := default .Chart.Name .Values.nameOverride -}}
+{{- if contains $name .Release.Name -}}
+{{- .Release.Name | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Create redis name and version as used by the chart label.
 */}}
 {{- define "argo-cd.redis.fullname" -}}
@@ -64,9 +81,9 @@ Create redis name and version as used by the chart label.
 {{- $redisHaContext := dict "Chart" (dict "Name" "redis-ha") "Release" .Release "Values" $redisHa -}}
 {{- if $redisHa.enabled -}}
     {{- if $redisHa.haproxy.enabled -}}
-        {{- printf "%s-haproxy" (include "redis-ha.fullname" $redisHaContext) | trunc 63 | trimSuffix "-" -}}
+        {{- printf "%s-haproxy" (include "argo-cd.redis-ha.fullname" $redisHaContext) | trunc 63 | trimSuffix "-" -}}
     {{- else -}}
-        {{- include "redis-ha.fullname" $redisHaContext | trunc 63 | trimSuffix "-" -}}
+        {{- include "argo-cd.redis-ha.fullname" $redisHaContext | trunc 63 | trimSuffix "-" -}}
     {{- end -}}
 {{- else -}}
 {{- printf "%s-%s" (include "argo-cd.fullname" .) .Values.redis.name | trunc 63 | trimSuffix "-" -}}
@@ -413,7 +430,7 @@ optional: false # Secret is not optional in this case !
     {{- /* Embedded redis-ha with disabled pre-install Job: resolve the Secret name and key the same way the redis-ha subchart does */ -}}
     {{- $redisHa := (index .Values "redis-ha") -}}
     {{- $redisHaContext := dict "Chart" (dict "Name" "redis-ha") "Release" .Release "Template" .Template "Values" $redisHa -}}
-name: {{ default (include "redis-ha.fullname" $redisHaContext) (tpl ($redisHa.existingSecret | default "") $redisHaContext) }}
+name: {{ default (include "argo-cd.redis-ha.fullname" $redisHaContext) (tpl ($redisHa.existingSecret | default "") $redisHaContext) }}
 key: {{ $redisHa.authKey }}
 optional: true
 
