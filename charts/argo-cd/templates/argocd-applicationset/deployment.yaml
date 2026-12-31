@@ -20,6 +20,9 @@ spec:
     {{- trim . | nindent 4 }}
   {{- end }}
   replicas: {{ .Values.applicationSet.replicas }}
+  {{- with .Values.applicationSet.minReadySeconds }}
+  minReadySeconds: {{ . }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   selector:
     matchLabels:

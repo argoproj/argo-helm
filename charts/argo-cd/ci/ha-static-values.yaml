@@ -7,6 +7,17 @@ redis-ha:
 
 server:
   replicas: 2
+  minReadySeconds: 10
 
 repoServer:
   replicas: 2
+  minReadySeconds: 10
+
+applicationSet:
+  minReadySeconds: 10
+
+dex:
+  minReadySeconds: 10
+
+notifications:
+  minReadySeconds: 10

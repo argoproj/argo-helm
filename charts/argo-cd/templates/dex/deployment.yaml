@@ -24,6 +24,9 @@ spec:
   {{- fail "dex.replicas > 1 needs a persistent Dex storage backend: set storage.type (for example kubernetes) in configs.cm.\"dex.config\"" }}
   {{- end }}
   replicas: {{ .Values.dex.replicas }}
+  {{- with .Values.dex.minReadySeconds }}
+  minReadySeconds: {{ . }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   selector:
     matchLabels:

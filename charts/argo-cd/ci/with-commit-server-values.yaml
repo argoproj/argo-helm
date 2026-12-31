@@ -1,6 +1,7 @@
 # Test Argo CD with optional component "commit-server"
 commitServer:
   enabled: true
+  minReadySeconds: 10
 
 configs:
   params:

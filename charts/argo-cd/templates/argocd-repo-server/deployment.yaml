@@ -22,6 +22,9 @@ spec:
   {{- if not .Values.repoServer.autoscaling.enabled }}
   replicas: {{ .Values.repoServer.replicas }}
   {{- end }}
+  {{- with .Values.repoServer.minReadySeconds }}
+  minReadySeconds: {{ . }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   selector:
     matchLabels:

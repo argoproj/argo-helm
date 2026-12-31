@@ -17,6 +17,9 @@ metadata:
     {{- end }}
 spec:
   replicas: 1
+  {{- with .Values.notifications.minReadySeconds }}
+  minReadySeconds: {{ . }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   {{- with include "argo-cd.strategy" (mergeOverwrite (deepCopy .Values.global.deploymentStrategy) .Values.notifications.deploymentStrategy) }}
   strategy:
