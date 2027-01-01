@@ -223,10 +223,6 @@ Return the rules for controller's Role and ClusterRole
   - get
   - list
   - watch
-{{- if .Values.providerRBAC.providers.gatewayAPI }}
-  - create
-  - update
-{{- end }}
 # pod list/update needed for updating ephemeral data
 - apiGroups:
   - ""
