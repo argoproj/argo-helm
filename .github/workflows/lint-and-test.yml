@@ -85,15 +85,16 @@ jobs:
             echo "changed_charts=$charts" >> $GITHUB_OUTPUT
           fi
 
-      - name: Install IaC-Guard-V
-        if: contains(steps.list-changed.outputs.changed_charts, 'argo-cd')
-        run: python -m pip install --disable-pip-version-check --no-compile iac-guard-v==1.0.4
-
       - name: Verify Argo CD metrics relationships
         if: contains(steps.list-changed.outputs.changed_charts, 'argo-cd')
         run: |
           render_root=$(mktemp -d)
           trap 'rm -rf "$render_root"' EXIT
+          # chart-testing activates its own environment without pip.
+          "$pythonLocation/bin/python" -m venv "$render_root/verifier"
+          export PATH="$render_root/verifier/bin:$PATH"
+          python -m pip install --disable-pip-version-check --no-compile iac-guard-v==1.0.4
+
           render_first="$render_root/first"
           render_second="$render_root/second"
 
