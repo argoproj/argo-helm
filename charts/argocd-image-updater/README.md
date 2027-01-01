@@ -94,11 +94,11 @@ The `config.registries` value can be used exactly as it looks in the documentati
 | authScripts.enabled | bool | `false` | Whether to mount the defined scripts that can be used to authenticate with a registry, the scripts will be mounted at `/scripts` |
 | authScripts.name | string | `"argocd-image-updater-authscripts"` | Name of the authentication scripts ConfigMap |
 | authScripts.scripts | object | `{}` | Map of key-value pairs where the key consists of the name of the script and the value the contents. |
-| certificateSecret.annotations | object | `{}` | Annotations to be added to argocd-repo-server-tls secret |
-| certificateSecret.crt | string | `""` | Certificate data. Must contain SANs of Repo service (ie: argocd-repo-server, argocd-repo-server.argo-cd.svc) |
-| certificateSecret.enabled | bool | `false` | Create argocd-repo-server-tls secret |
+| certificateSecret.annotations | object | `{}` | Annotations to be added to the webhook TLS secret |
+| certificateSecret.crt | string | `""` | Certificate data. Must contain the hostnames webhook senders use to reach the webhook Service or Ingress |
+| certificateSecret.enabled | bool | `false` | Create the `<fullname>-tls` secret with the webhook TLS keypair and mount it instead of `argocd-image-updater-tls` |
 | certificateSecret.key | string | `""` | Certificate private key |
-| certificateSecret.labels | object | `{}` | Labels to be added to argocd-repo-server-tls secret |
+| certificateSecret.labels | object | `{}` | Labels to be added to the webhook TLS secret |
 | config."git.commit-message-template" | string | `""` | Changing the Git commit message |
 | config."git.commit-sign-off" | bool | `false` | Enables sign off on commits |
 | config."git.commit-signing-key" | string | `""` | Path to public SSH key mounted in container, or GPG key ID used to sign commits |
@@ -121,7 +121,7 @@ The `config.registries` value can be used exactly as it looks in the documentati
 | createClusterRoles | bool | `true` | Create cluster roles for cluster-wide installation. |
 | dualStack.ipFamilies | list | `[]` | IP families that should be supported and the order in which they should be applied to ClusterIP as well. Can be IPv4 and/or IPv6. |
 | dualStack.ipFamilyPolicy | string | `""` | IP family policy to configure dual-stack see [Configure dual-stack](https://kubernetes.io/docs/concepts/services-networking/dual-stack/#services) |
-| extraArgs | list | `[]` | Extra arguments for argocd-image-updater not defined in `config.argocd`. If a flag contains both key and value, they need to be split to a new entry. |
+| extraArgs | list | `[]` | Extra arguments for argocd-image-updater not defined in `config`. If a flag contains both key and value, they need to be split to a new entry. |
 | extraEnv | list | `[]` | Extra environment variables for argocd-image-updater. |
 | extraEnvFrom | list | `[]` | Extra envFrom to pass to argocd-image-updater |
 | extraObjects | list | `[]` | Extra K8s manifests to deploy for argocd-image-updater. |

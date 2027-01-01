@@ -20,7 +20,10 @@ spec:
   strategy:
     {{- trim . | nindent 4 }}
   {{- end }}
-  replicas: 1
+  {{- if and (gt (int .Values.dex.replicas) 1) (eq (include "argo-cd.dex.storageType" .) "memory") }}
+  {{- fail "dex.replicas > 1 needs a persistent Dex storage backend: set storage.type (for example kubernetes) in configs.cm.\"dex.config\"" }}
+  {{- end }}
+  replicas: {{ .Values.dex.replicas }}
   revisionHistoryLimit: {{ .Values.global.revisionHistoryLimit }}
   selector:
     matchLabels:
@@ -41,7 +44,7 @@ spec:
         {{- end }}
         {{- end }}
       labels:
-        {{- include "argo-cd.labels" (dict "context" . "component" .Values.dex.name "name" .Values.dex.name) | nindent 8 }}
+        {{- include "argo-cd.podLabels" (dict "context" . "component" .Values.dex.name "name" .Values.dex.name) | nindent 8 }}
         {{- with (mergeOverwrite (deepCopy .Values.global.podLabels) .Values.dex.podLabels) }}
           {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -193,7 +196,7 @@ spec:
         imagePullPolicy: {{ default .Values.global.image.imagePullPolicy .Values.dex.initImage.imagePullPolicy }}
         command:
         - /bin/cp
-        - -n
+        - -f
         - /usr/local/bin/argocd
         - /shared/argocd-dex
         volumeMounts:
@@ -239,14 +242,18 @@ spec:
       {{- end }}
       volumes:
       - name: static-files
-        {{- if .Values.dex.emptyDir.sizeLimit }}
+        {{- if .Values.dex.existingVolumes.staticFiles }}
+        {{- toYaml .Values.dex.existingVolumes.staticFiles | nindent 8 }}
+        {{- else if .Values.dex.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.dex.emptyDir.sizeLimit }}
         {{- else }}
         emptyDir: {}
         {{- end }}
       - name: dexconfig
-        {{- if .Values.dex.emptyDir.sizeLimit }}
+        {{- if .Values.dex.existingVolumes.dexConfig }}
+        {{- toYaml .Values.dex.existingVolumes.dexConfig | nindent 8 }}
+        {{- else if .Values.dex.emptyDir.sizeLimit }}
         emptyDir:
           sizeLimit: {{ .Values.dex.emptyDir.sizeLimit }}
         {{- else }}

@@ -36,4 +36,7 @@ spec:
     {{ with .Values.controller.vpa.containerPolicy }}
     {{- toYaml . | nindent 6 }}
     {{- end }}
+    {{- with .Values.controller.vpa.additionalContainerPolicies }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 {{- end }}

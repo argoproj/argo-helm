@@ -134,7 +134,18 @@ data:
       {{- with .Values.controller.metricsConfig.modifiers }}
       modifiers:
         {{- toYaml . | nindent 8 }} 
-      {{- end }}  
+      {{- end }}
+      {{- with .Values.controller.metricsConfig.temporality }}
+      temporality: {{ . }}
+      {{- end }}
+    {{- else if or (kindIs "bool" .Values.controller.metricsConfig.enabled) .Values.controller.metricsConfig.temporality }}
+    metricsConfig:
+      {{- if kindIs "bool" .Values.controller.metricsConfig.enabled }}
+      enabled: false
+      {{- end }}
+      {{- with .Values.controller.metricsConfig.temporality }}
+      temporality: {{ . }}
+      {{- end }}
     {{- end }}
     {{- if .Values.controller.telemetryConfig.enabled }}
     telemetryConfig:
@@ -204,7 +215,7 @@ data:
     columns: {{- toYaml . | nindent 6 }}
     {{- end }}
     {{- with .Values.controller.navColor }}
-    navColor: {{ . }}
+    navColor: {{ . | trimAll "'\"" | quote }}
     {{- end }}
     {{- with .Values.controller.retentionPolicy }}
     retentionPolicy: {{- toYaml . | nindent 6 }}

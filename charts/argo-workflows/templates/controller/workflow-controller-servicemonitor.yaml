@@ -16,6 +16,9 @@ spec:
     - port: {{ .Values.controller.metricsConfig.servicePortName }}
       path: {{ .Values.controller.metricsConfig.path }}
       interval: {{ .Values.controller.metricsConfig.interval }}
+      {{- with .Values.controller.metricsConfig.scrapeTimeout }}
+      scrapeTimeout: {{ . }}
+      {{- end }}
       {{- with .Values.controller.metricsConfig.relabelings }}
       relabelings:
         {{- toYaml . | nindent 8 }}
@@ -28,9 +31,12 @@ spec:
       scheme: {{ .Values.controller.metricsConfig.scheme}}
   {{- end }}
   {{- if .Values.controller.telemetryConfig.enabled }}
-    - port: telemetry
+    - port: {{ .Values.controller.telemetryConfig.servicePortName }}
       path: {{ .Values.controller.telemetryConfig.path }}
       interval: {{ .Values.controller.telemetryConfig.interval }}
+      {{- with .Values.controller.telemetryConfig.scrapeTimeout }}
+      scrapeTimeout: {{ . }}
+      {{- end }}
       {{- with .Values.controller.metricsConfig.relabelings }}
       relabelings:
         {{- toYaml . | nindent 8 }}

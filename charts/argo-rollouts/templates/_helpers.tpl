@@ -67,6 +67,24 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Return a sha256sum of only the `data` and `stringData` sections of a rendered
+ConfigMap/Secret template, for use in `checksum/*` pod annotations.
+
+Only the config payload is hashed - not the full manifest. The manifest's
+`metadata.labels` includes `helm.sh/chart`, which changes on every chart
+version bump, so hashing the whole manifest would roll the pods on every
+release even when the configuration is unchanged.
+
+Usage:
+  checksum/cm: {{ include "argo-rollouts.config.checksum" (dict "context" $ "path" "/controller/configmap.yaml") }}
+*/}}
+{{- define "argo-rollouts.config.checksum" -}}
+{{- $rendered := include (print .context.Template.BasePath .path) .context | fromYaml -}}
+{{- $data := merge (dict) (dig "data" dict $rendered) (dig "stringData" dict $rendered) -}}
+{{- $data | toYaml | sha256sum -}}
+{{- end -}}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "argo-rollouts.serviceAccountName" -}}
@@ -188,15 +206,6 @@ Return the rules for controller's Role and ClusterRole
   - patch
   - create
   - delete
-# leases create/get/update needed for leader election
-- apiGroups:
-  - coordination.k8s.io
-  resources:
-  - leases
-  verbs:
-  - create
-  - get
-  - update
 # secret read access to run analysis templates which reference secrets
 - apiGroups:
   - ""
@@ -314,7 +323,9 @@ Return the rules for controller's Role and ClusterRole
   - delete
 {{- end }}
 {{- if .Values.providerRBAC.providers.awsLoadBalancerController }}
-# Endpoints and TargetGroupBindings needed for ALB target group verification when using AWS Load Balancer Controller
+# Endpoints and TargetGroupBindings needed for ALB target group verification.
+# elbv2.k8s.aws: AWS Load Balancer Controller on standard EKS.
+# eks.amazonaws.com: TargetGroupBinding resources created by EKS Auto Mode ALB.
 - apiGroups:
   - ""
   resources:
@@ -323,6 +334,13 @@ Return the rules for controller's Role and ClusterRole
   - get
 - apiGroups:
   - elbv2.k8s.aws
+  resources:
+  - targetgroupbindings
+  verbs:
+  - list
+  - get
+- apiGroups:
+  - eks.amazonaws.com
   resources:
   - targetgroupbindings
   verbs:
@@ -374,6 +392,8 @@ Return the rules for controller's Role and ClusterRole
   - watch
   - get
   - update
+  - create
+  - delete
 {{- end }}
 {{- if .Values.providerRBAC.providers.contour }}
   # Access needed when using the Contour provider

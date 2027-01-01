@@ -36,7 +36,7 @@ namespaceOverride: ""
 ## If you want to use this, please set `.Values.rbac.enabled` true as well.
 createClusterRoles: true
 
-# -- Extra arguments for argocd-image-updater not defined in `config.argocd`.
+# -- Extra arguments for argocd-image-updater not defined in `config`.
 # If a flag contains both key and value, they need to be split to a new entry.
 extraArgs: []
   # - --disable-kubernetes
@@ -155,6 +155,9 @@ config:
 
   # -- Argo CD Image Update log level
   log.level: "info"
+
+  # Namespaces to watch, e.g. "*" for all. Defaults to the namespace Image Updater runs in.
+  # watch.namespaces: "*"
 
   # -- Argo CD Image Updater registries list configuration. More information [here](https://argocd-image-updater.readthedocs.io/en/stable/configuration/registries/).
   registries: []
@@ -411,13 +414,13 @@ dualStack:
 ## Ref: https://argocd-image-updater.readthedocs.io/en/stable/configuration/webhook/#tls-configuration
 ## Note: Issuing certificates via cert-manager in not supported right now because it's not possible to restart repo server automatically without extra controllers.
 certificateSecret:
-  # -- Create argocd-repo-server-tls secret
+  # -- Create the `<fullname>-tls` secret with the webhook TLS keypair and mount it instead of `argocd-image-updater-tls`
   enabled: false
-  # -- Annotations to be added to argocd-repo-server-tls secret
+  # -- Annotations to be added to the webhook TLS secret
   annotations: {}
-  # -- Labels to be added to argocd-repo-server-tls secret
+  # -- Labels to be added to the webhook TLS secret
   labels: {}
   # -- Certificate private key
   key: ""
-  # -- Certificate data. Must contain SANs of Repo service (ie: argocd-repo-server, argocd-repo-server.argo-cd.svc)
+  # -- Certificate data. Must contain the hostnames webhook senders use to reach the webhook Service or Ingress
   crt: ""

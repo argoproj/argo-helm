@@ -66,6 +66,8 @@ spec:
                                 type: string
                               name:
                                 type: string
+                              sharedSecret:
+                                type: boolean
                             required:
                               - key
                               - name
@@ -3416,6 +3418,8 @@ spec:
                             type: object
                           newRelic:
                             properties:
+                              accountId:
+                                type: string
                               profile:
                                 type: string
                               query:
@@ -3435,6 +3439,20 @@ spec:
                                 type: string
                               authentication:
                                 properties:
+                                  basicAuth:
+                                    properties:
+                                      password:
+                                        type: string
+                                      username:
+                                        type: string
+                                    type: object
+                                  google:
+                                    properties:
+                                      scopes:
+                                        items:
+                                          type: string
+                                        type: array
+                                    type: object
                                   oauth2:
                                     properties:
                                       clientId:
@@ -3507,6 +3525,20 @@ spec:
                             properties:
                               authentication:
                                 properties:
+                                  basicAuth:
+                                    properties:
+                                      password:
+                                        type: string
+                                      username:
+                                        type: string
+                                    type: object
+                                  google:
+                                    properties:
+                                      scopes:
+                                        items:
+                                          type: string
+                                        type: array
+                                    type: object
                                   oauth2:
                                     properties:
                                       clientId:

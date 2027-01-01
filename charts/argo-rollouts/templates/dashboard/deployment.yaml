@@ -52,8 +52,12 @@ spec:
         - dashboard
         - "--loglevel={{ .Values.dashboard.logging.level }}"
         - "--kloglevel={{ .Values.dashboard.logging.kloglevel }}"
+        - "--port={{ .Values.dashboard.service.targetPort }}"
         {{- with .Values.dashboard.rootPath }}
         - "--root-path={{ . }}"
+        {{- end }}
+        {{- with .Values.dashboard.address }}
+        - "--address={{ . }}"
         {{- end }}
         {{- with .Values.dashboard.extraArgs }}
         {{- toYaml . | nindent 8 }}
@@ -66,6 +70,14 @@ spec:
         ports:
         - containerPort: {{ .Values.dashboard.service.targetPort }}
           name: dashboard
+        {{- with .Values.dashboard.livenessProbe }}
+        livenessProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with .Values.dashboard.readinessProbe }}
+        readinessProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
         securityContext:
           {{- toYaml .Values.dashboard.containerSecurityContext | nindent 10 }}
         resources:

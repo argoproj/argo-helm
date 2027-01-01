@@ -62,9 +62,23 @@ extraObjects:
         native: {}
 ```
 
+The images of both buses come from Docker Hub by default. To pull them through a mirror, set `configs.jetstream.imageRegistry` or `configs.nats.imageRegistry` instead of copying the whole `versions` list. Only Docker Hub images are rewritten; images from other registries are used as they are:
+
+```yaml
+configs:
+  jetstream:
+    imageRegistry: 123456789012.dkr.ecr.eu-west-1.amazonaws.com/docker-hub
+```
+
 See the [EventBus documentation](https://argoproj.github.io/argo-events/eventbus/eventbus/) for the full spec.
 
 ## Upgrading
+
+### 2.5.0
+
+The JetStream `latest` version now runs NATS 2.14.4, matching Argo Events v1.9.13. Every EventBus with `version: latest` upgrades from NATS 2.10.29 to 2.14.4. To stay on 2.10, set `version: 2.10.29` on the EventBus before upgrading.
+
+If you upgrade from a chart that ran Argo Events v1.9.11 or earlier, note that v1.9.12 and later encrypt the JetStream store with the key in the `eventbus-<name>-js-server` Secret. Earlier releases used the literal string `$JS_KEY`. On NATS 2.10 and later, each JetStream EventBus restarts after the upgrade and re-encrypts its store with the new key. Don't roll Argo Events back below v1.9.12 after that, because the older controller configures the literal key again. EventBuses on NATS 2.8 or 2.9 keep the literal key. See the [JetStream security docs](https://argoproj.github.io/argo-events/eventbus/jetstream/#security).
 
 ### Custom resource definitions
 
@@ -92,6 +106,7 @@ done
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| configs.jetstream.imageRegistry | string | `""` (use the images as listed in `versions`) | Registry to pull the JetStream event bus images from, e.g. a mirror of Docker Hub. May include a path. |
 | configs.jetstream.settings.maxFileStore | int | `-1` | Maximum size of the file storage (e.g. 20G) |
 | configs.jetstream.settings.maxMemoryStore | int | `-1` | Maximum size of the memory storage (e.g. 1G) |
 | configs.jetstream.streamConfig.discard | int | `0` | 0: DiscardOld, 1: DiscardNew |
@@ -101,11 +116,16 @@ done
 | configs.jetstream.streamConfig.maxMsgs | int | `1000000` | Maximum number of messages before expiring oldest message |
 | configs.jetstream.streamConfig.replicas | int | `3` | Number of replicas, defaults to 3 and requires minimal 3 |
 | configs.jetstream.streamConfig.retention | int | `0` | 0: Limits, 1: Interest, 2: WorkQueue |
-| configs.jetstream.versions[0].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.14.0"` |  |
-| configs.jetstream.versions[0].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.14.0"` |  |
-| configs.jetstream.versions[0].natsImage | string | `"nats:2.10.29"` |  |
+| configs.jetstream.versions[0].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.23.0"` |  |
+| configs.jetstream.versions[0].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.20.1"` |  |
+| configs.jetstream.versions[0].natsImage | string | `"nats:2.14.4"` |  |
 | configs.jetstream.versions[0].startCommand | string | `"/nats-server"` |  |
 | configs.jetstream.versions[0].version | string | `"latest"` |  |
+| configs.jetstream.versions[10].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.23.0"` |  |
+| configs.jetstream.versions[10].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.20.1"` |  |
+| configs.jetstream.versions[10].natsImage | string | `"nats:2.14.4"` |  |
+| configs.jetstream.versions[10].startCommand | string | `"/nats-server"` |  |
+| configs.jetstream.versions[10].version | string | `"2.14.4"` |  |
 | configs.jetstream.versions[1].configReloaderImage | string | `"natsio/nats-server-config-reloader:0.14.0"` |  |
 | configs.jetstream.versions[1].metricsExporterImage | string | `"natsio/prometheus-nats-exporter:0.14.0"` |  |
 | configs.jetstream.versions[1].natsImage | string | `"nats:2.10.10"` |  |
@@ -151,6 +171,7 @@ done
 | configs.jetstream.versions[9].natsImage | string | `"nats:2.10.29"` |  |
 | configs.jetstream.versions[9].startCommand | string | `"/nats-server"` |  |
 | configs.jetstream.versions[9].version | string | `"2.10.29"` |  |
+| configs.nats.imageRegistry | string | `""` (use the images as listed in `versions`) | Registry to pull the NATS event bus images from, e.g. a mirror of Docker Hub. May include a path. |
 | configs.nats.versions | list | See [values.yaml] | Supported versions of NATS event bus |
 | crds.annotations | object | `{}` | Annotations to be added to all CRDs |
 | crds.install | bool | `true` | Install and upgrade CRDs |

@@ -32,4 +32,7 @@ spec:
     {{ with .Values.redis.vpa.containerPolicy }}
     {{- toYaml . | nindent 6 }}
     {{- end }}
+    {{- with .Values.redis.vpa.additionalContainerPolicies }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 {{- end }}
