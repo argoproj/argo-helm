@@ -47,12 +47,14 @@ rules:
   - sso
   verbs:
   - get
+  {{- if .Values.singleNamespace }}
 - apiGroups:
   - ""
   resources:
   - secrets
   verbs:
   - create
+  {{- end }}
   {{- if .Values.server.sso.rbac.enabled }}
 - apiGroups:
   - ""
@@ -143,5 +145,23 @@ rules:
   - patch
   - delete
   {{- end }}
+{{- end }}
+
+{{- if and .Values.server.sso.enabled (not .Values.singleNamespace) }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ template "argo-workflows.server.fullname" . }}-sso
+  namespace: {{ include "argo-workflows.namespace" . | quote }}
+  labels:
+    {{- include "argo-workflows.labels" (dict "context" . "component" .Values.server.name "name" .Values.server.name) | nindent 4 }}
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - create
 {{- end }}
 {{- end }}
