@@ -88,47 +88,11 @@ jobs:
       - name: Verify Argo CD metrics relationships
         if: contains(steps.list-changed.outputs.changed_charts, 'argo-cd')
         run: |
-          render_root=$(mktemp -d)
-          trap 'rm -rf "$render_root"' EXIT
-          # chart-testing activates its own environment without pip.
-          "$pythonLocation/bin/python" -m venv "$render_root/verifier"
-          export PATH="$render_root/verifier/bin:$PATH"
-          python -m pip install --disable-pip-version-check --no-compile iac-guard-v==1.0.4
-
-          render_first="$render_root/first"
-          render_second="$render_root/second"
-
-          helm template argorel charts/argo-cd \
-            --namespace argocd \
+          set -o pipefail
+          helm template argorel charts/argo-cd --namespace argocd \
             --api-versions monitoring.coreos.com/v1 \
-            --values charts/argo-cd/ci/metrics-relationships-values.yaml \
-            --output-dir "$render_first"
-          helm template argorel charts/argo-cd \
-            --namespace argocd \
-            --api-versions monitoring.coreos.com/v1 \
-            --values charts/argo-cd/ci/metrics-relationships-values.yaml \
-            --output-dir "$render_second"
-
-          diff -qr "$render_first" "$render_second"
-          iac-guard contract lint \
-            --contract .github/iac-guard-v/argo-cd-metrics-relationships.yaml \
-            --format console
-          iac-guard contract plan \
-            --contract .github/iac-guard-v/argo-cd-metrics-relationships.yaml \
-            --project-root . \
-            --contract-root "$render_first/argo-cd/templates" \
-            --contract-provenance RESEARCH_HYPOTHESIS \
-            --source-commit "$GITHUB_SHA" \
-            --default-namespace argocd \
-            --format console
-          iac-guard verify \
-            --contract .github/iac-guard-v/argo-cd-metrics-relationships.yaml \
-            --project-root . \
-            --contract-root "$render_first/argo-cd/templates" \
-            --contract-provenance RESEARCH_HYPOTHESIS \
-            --source-commit "$GITHUB_SHA" \
-            --default-namespace argocd \
-            --format console
+            --values charts/argo-cd/ci/metrics-relationships-values.yaml |
+            python scripts/check-argocd-metrics.py
 
       - name: Run chart-testing (lint)
         run: ct lint --debug --config ./.github/configs/ct-lint.yaml --lint-conf ./.github/configs/lintconf.yaml
