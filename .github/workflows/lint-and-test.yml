@@ -85,6 +85,15 @@ jobs:
             echo "changed_charts=$charts" >> $GITHUB_OUTPUT
           fi
 
+      - name: Verify Argo CD metrics relationships
+        if: contains(steps.list-changed.outputs.changed_charts, 'argo-cd')
+        run: |
+          set -o pipefail
+          helm template argorel charts/argo-cd --namespace argocd \
+            --api-versions monitoring.coreos.com/v1 \
+            --values charts/argo-cd/ci/metrics-relationships-values.yaml |
+            python scripts/check-argocd-metrics.py
+
       - name: Run chart-testing (lint)
         run: ct lint --debug --config ./.github/configs/ct-lint.yaml --lint-conf ./.github/configs/lintconf.yaml
 
