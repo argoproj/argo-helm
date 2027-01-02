@@ -74,6 +74,23 @@ For full list of changes please check ArtifactHub [changelog].
 
 ## Upgrading
 
+### NEXT
+
+* The controller can no longer create or update ConfigMaps when `providerRBAC.providers.gatewayAPI` is enabled. The [Gateway API plugin](https://github.com/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi) has not needed this since v0.13.0.
+  With plugin v0.12.0 or older, Rollouts that set `httpRoute`, `grpcRoute` or `useHeaderRoutes: true` in the plugin configuration stop progressing without this permission, even if they have no `setHeaderRoute` step. Before you upgrade the chart, upgrade the plugin or grant the permissions back:
+
+  ```yaml
+  providerRBAC:
+    additionalRules:
+      - apiGroups:
+          - ""
+        resources:
+          - configmaps
+        verbs:
+          - create
+          - update
+  ```
+
 ### To 2.0.0
 
 * The argo-rollouts dashboard is added to the template and can be enabled by setting `dashboard.enabled=true`.
