@@ -17,7 +17,12 @@ metadata:
     {{- end }}
 spec:
   replicas: {{ .Values.controller.replicas }}
-  revisionHistoryLimit: {{ .Values.controller.revisionHistoryLimit | default .Values.global.revisionHistoryLimit }}
+  {{- $revisionHistoryLimit := .Values.controller.revisionHistoryLimit }}
+  {{- if eq (toString $revisionHistoryLimit) "0" }}
+  revisionHistoryLimit: 0
+  {{- else }}
+  revisionHistoryLimit: {{ $revisionHistoryLimit | default .Values.global.revisionHistoryLimit }}
+  {{- end }}
   serviceName: {{ include "argo-cd.controller.fullname" . }}
   selector:
     matchLabels:
