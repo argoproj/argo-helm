@@ -1,5 +1,9 @@
 {{- $redisHa := index .Values "redis-ha" -}}
 {{- if and .Values.redis.enabled (not $redisHa.enabled) -}}
+{{- $cli := .Values.redis.healthProbeCLI | default "redis-cli" -}}
+{{- if not (has $cli (list "redis-cli" "valkey-cli")) -}}
+{{- fail "redis.healthProbeCLI must be redis-cli or valkey-cli" -}}
+{{- end -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -10,7 +14,7 @@ metadata:
 data:
   redis_liveness.sh: |
     response=$(
-      redis-cli \
+      {{ $cli }} \
         -a "${REDIS_PASSWORD}" --no-auth-warning \
         {{- if .Values.redis.tls.enabled }}
         --tls --insecure \
@@ -26,7 +30,7 @@ data:
     echo "response=$response"
   redis_readiness.sh: |
     response=$(
-      redis-cli \
+      {{ $cli }} \
         -a "${REDIS_PASSWORD}" --no-auth-warning \
         {{- if .Values.redis.tls.enabled }}
         --tls --insecure \
