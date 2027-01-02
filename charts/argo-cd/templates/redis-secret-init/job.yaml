@@ -37,6 +37,9 @@ spec:
       {{- with .Values.redisSecretInit.runtimeClassName | default .Values.global.runtimeClassName }}
       runtimeClassName: {{ . }}
       {{- end }}
+      {{- with include "argo-cd.hostUsers" (list .Values.redisSecretInit.hostUsers .Values.global.hostUsers) }}
+      hostUsers: {{ . }}
+      {{- end }}
       {{- with .Values.redisSecretInit.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
